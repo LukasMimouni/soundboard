@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://lukasmimouni.github.io/soundboard/sitemap.xml
