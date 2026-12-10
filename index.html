@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soundboard — balance tes sons en vocal Discord</title>
+<meta name="description" content="Soundboard gratuite pour Windows : joue des sons dans ton micro Discord. Téléchargement et guide d'installation pas à pas.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:image" content="icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="hex" aria-hidden="true"></canvas>
+
+<div class="wrap">
+<nav>
+  <a class="brand" href="#"><img src="logo.svg" alt="">SOUND <b>BOARD</b></a>
+  <ul>
+    <li><a href="#installer">Installation</a></li>
+    <li><a href="#fonctions">Fonctions</a></li>
+    <li><a href="#pro">Pro</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div>
+    <span class="eyebrow">Gratuit · Windows 10 / 11</span>
+    <h1>Balance tes sons <b>en vocal Discord.</b></h1>
+    <p class="lead">Un clic sur un son et tes amis l'entendent directement dans ta voix. Change ta voix en robot, démon ou écureuil, en direct. Pas de bot, pas de Nitro : ça marche dans n'importe quel salon vocal.</p>
+    <div class="cta">
+      <a class="btn primary" href="telechargement/Soundboard-Setup.exe" download>
+        <svg viewBox="0 0 24 24"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z"/></svg>
+        Télécharger pour Windows
+      </a>
+      <a class="btn" href="#installer">Comment l'installer ?</a>
+    </div>
+    <p class="meta">Version 1.2.0 · Soundboard-Setup.exe · 23 Mo · Effets de voix inclus</p>
+  </div>
+  <div class="mock" aria-hidden="true"><div>
+    <div class="bar"><img src="logo.svg" alt="">SOUNDBOARD<span>■ STOP</span></div>
+    <div class="pads" id="pads"></div>
+  </div></div>
+</header>
+
+<section id="installer">
+  <span class="eyebrow">Installation · 5 minutes</span>
+  <h2>Installe-la en <b>4 étapes</b></h2>
+  <p class="sub">Suis les étapes dans l'ordre. Tu n'as à le faire qu'une seule fois.</p>
+
+  <div class="steps">
+    <article class="step"><div>
+      <h3>Installe VB-Cable (le câble audio virtuel)</h3>
+      <p>VB-Cable est un petit pilote gratuit qui crée un « faux micro ». La soundboard y mélange ta voix et tes sons, et Discord écoute ce faux micro.</p>
+      <ol>
+        <li>Va sur le site officiel de VB-Audio et télécharge <b>VB-CABLE Driver Pack</b> (fichier .zip).</li>
+        <li>Fais un clic droit sur le .zip → <b>Extraire tout</b>.</li>
+        <li>Dans le dossier extrait, fais un clic droit sur <code>VBCABLE_Setup_x64.exe</code> → <b>Exécuter en tant qu'administrateur</b>.</li>
+        <li>Clique sur <b>Install Driver</b>, puis <b>redémarre ton PC</b>.</li>
+      </ol>
+      <div class="actions"><a class="btn" href="https://vb-audio.com/Cable/" target="_blank" rel="noopener noreferrer">Site officiel de VB-Cable ↗</a></div>
+      <div class="tip"><b>Pourquoi un site à part ?</b> VB-Cable appartient à VB-Audio. Il est gratuit (donationware) mais on n'a pas le droit de l'inclure dans notre installateur.</div>
+    </div></article>
+
+    <article class="step"><div>
+      <h3>Installe la Soundboard</h3>
+      <ol>
+        <li><a href="telechargement/Soundboard-Setup.exe" download>Télécharge Soundboard-Setup.exe</a> et ouvre-le.</li>
+        <li>Si Windows affiche <b>« Windows a protégé votre PC »</b> : clique sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</li>
+        <li>Clique sur <b>Suivant</b> jusqu'à la fin. Pas besoin d'être administrateur.</li>
+      </ol>
+      <div class="warn"><b>Pourquoi ce message de Windows ?</b> Le logiciel n'est pas signé avec un certificat payant, donc Windows ne le connaît pas encore. C'est normal pour un petit logiciel gratuit. Ne télécharge la Soundboard que depuis ce site.</div>
+    </div></article>
+
+    <article class="step"><div>
+      <h3>Règle Discord</h3>
+      <p>Dans Discord : roue dentée ⚙ en bas à gauche → <b>Voix et vidéo</b>. Mets ces réglages :</p>
+      <div class="settings">
+        <div><span>Périphérique d'entrée</span><strong>CABLE Output (VB-Audio Virtual Cable)</strong></div>
+        <div><span>Suppression du bruit</span><strong>Aucune</strong></div>
+        <div><span>Annulation de l'écho</span><strong>Désactivée</strong></div>
+        <div><span>Contrôle auto du gain</span><strong>Désactivé</strong></div>
+      </div>
+      <div class="tip"><b>Important :</b> sans ces réglages, Discord prend les sons pour du bruit et les coupe. Tes amis entendraient ta voix mais pas les sons.</div>
+    </div></article>
+
+    <article class="step"><div>
+      <h3>Choisis ton micro et joue !</h3>
+      <ol>
+        <li>Ouvre la Soundboard (icône sur le Bureau ou menu Démarrer).</li>
+        <li>Clique sur la roue dentée ⚙ en haut à droite et choisis <b>ton vrai micro</b> dans « Ton micro ».</li>
+        <li>Clique sur un son : tes amis l'entendent. Le bouton <b>STOP</b> coupe tout.</li>
+        <li>Garde la fenêtre ouverte pendant l'appel : si tu la fermes, ta voix n'arrive plus dans Discord.</li>
+      </ol>
+    </div></article>
+  </div>
+</section>
+
+<section id="fonctions">
+  <span class="eyebrow">Fonctions</span>
+  <h2>Tout ce qu'il faut, <b>rien de compliqué</b></h2>
+  <p class="sub">Livrée avec 12 sons de départ. Ajoute ensuite tous tes MP3 et WAV préférés.</p>
+  <div class="feats">
+    <div class="feat"><div class="ic">🤖</div><h3>21 voix</h3><p>Grave, Écureuil, Robot, Hélium, Sous l'eau… en direct pendant que tu parles. Active « M'entendre » pour écouter le résultat.</p></div>
+    <div class="feat"><div class="ic">🔇</div><h3>Couper le micro</h3><p>Un bouton (ou un raccourci) pour couper ta voix sans couper les sons.</p></div>
+    <div class="feat"><div class="ic">⌨️</div><h3>Raccourcis clavier</h3><p>Clic droit sur un son → « Définir un raccourci ». Il marche même quand tu es en jeu.</p></div>
+    <div class="feat"><div class="ic">🔊</div><h3>Volume égalisé</h3><p>Les sons trop forts sont baissés et les trop faibles montés. Tu peux aussi régler chaque son à la main.</p></div>
+    <div class="feat"><div class="ic">🎧</div><h3>Tu entends aussi</h3><p>Les sons passent dans ton casque pour que tu saches ce que tes amis entendent. « Écouter » les teste sans les envoyer.</p></div>
+    <div class="feat"><div class="ic">➕</div><h3>Tes propres sons</h3><p>Bouton « Ajouter des sons » dans les réglages, ou glisse tes fichiers dans le dossier des sons.</p></div>
+    <div class="feat"><div class="ic">⭐</div><h3>Favoris & recherche</h3><p>Étoile tes sons préférés et retrouve n'importe quel son en tapant <kbd>/</kbd>.</p></div>
+    <div class="feat"><div class="ic">🎙️</div><h3>Ta voix passe toujours</h3><p>Ton micro est mélangé aux sons : tu peux parler pendant qu'un son joue.</p></div>
+  </div>
+</section>
+
+<section id="pro">
+  <span class="eyebrow gold">Gratuit ou Pro</span>
+  <h2>La Soundboard est gratuite. <b>La Pro va plus loin.</b></h2>
+  <p class="sub">La version gratuite n'a pas de limite de temps et pas de pub. La Pro enlève les limites et débloque 11 voix en plus.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Gratuit</h3>
+      <div class="amount">0 €</div>
+      <ul>
+        <li>Jusqu'à 100 sons</li>
+        <li>10 voix : Grave, Écureuil, Robot, Géant, Hélium, Écho, Radio, Sous l'eau, Mégaphone…</li>
+        <li>Raccourcis clavier, favoris, recherche</li>
+        <li>Couper le micro</li>
+      </ul>
+      <a class="btn" href="telechargement/Soundboard-Setup.exe" download>Télécharger</a>
+    </div>
+    <div class="plan pro">
+      <h3>Pro</h3>
+      <div class="amount">4,99 € <small>une fois, à vie</small></div>
+      <ul>
+        <li>Tout le gratuit</li>
+        <li><b>Sons illimités</b></li>
+        <li>+11 voix : Démon, Alien, Cyborg, 8-bit, Foule, Réacteur, Papy, Caverne, Cathédrale, Speaker stade, Fantôme</li>
+        <li>Tu soutiens le projet ♥</li>
+      </ul>
+      <a class="btn primary" href="https://mimouni24.gumroad.com/l/soundboard-pro" target="_blank" rel="noopener noreferrer">Acheter la version Pro</a>
+    </div>
+  </div>
+  <p class="meta">Achat dans le logiciel : bouton « ★ Passer Pro », puis colle la clé reçue par e-mail.</p>
+</section>
+
+<section id="faq">
+  <span class="eyebrow">Questions fréquentes</span>
+  <h2>Un souci ? <b>Regarde ici</b></h2>
+  <details><summary>Mes amis entendent ma voix mais pas les sons</summary><p>Vérifie l'étape 3 : dans Discord, la suppression du bruit doit être sur « Aucune » et l'annulation de l'écho désactivée. Sinon Discord coupe les sons.</p></details>
+  <details><summary>Mes amis ne m'entendent plus du tout</summary><p>Ouvre la Soundboard : elle doit rester ouverte pendant l'appel. Puis, dans ses réglages ⚙, vérifie que « Ton micro » est bien ton vrai micro (pas « CABLE Output »).</p></details>
+  <details><summary>La Soundboard dit « VB-Cable n'est pas installé »</summary><p>Refais l'étape 1, sans oublier de lancer l'installateur en administrateur et de redémarrer le PC. Clique ensuite sur « C'est installé, revérifier » dans la Soundboard.</p></details>
+  <details><summary>Comment ajouter mes propres sons ?</summary><p>Réglages ⚙ → « Ajouter des sons », puis choisis des fichiers MP3, WAV, OGG ou FLAC. Tu peux aussi ouvrir le dossier des sons (bouton « Ouvrir le dossier ») et y copier tes fichiers.</p></details>
+  <details><summary>Ça marche sur Mac, sur téléphone ou dans le navigateur ?</summary><p>Non, seulement sur Windows 10 et 11 (64 bits). Un navigateur n'a pas le droit de créer un faux micro.</p></details>
+  <details><summary>Comment désinstaller ?</summary><p>Paramètres Windows → Applications → Soundboard → Désinstaller. Tes sons et réglages restent dans <code>%APPDATA%\Soundboard</code> : supprime ce dossier si tu veux tout effacer. Tu peux aussi désinstaller VB-Cable avec son installateur (bouton « Remove Driver »).</p></details>
+  <details><summary>Comment être sûr que le fichier n'a pas été modifié ?</summary><p>Chaque version a une « empreinte » unique (SHA-256), affichée ici : <code class="sha">12EDA17F5F870A2758C29F152860E758CC1E6CE26C1AA9359D285CF405D43587</code>. Après le téléchargement, ouvre PowerShell et tape <code>Get-FileHash $HOME\Downloads\Soundboard-Setup.exe</code>. Le résultat doit être exactement le même. S'il est différent, ne lance pas le fichier.</p></details>
+  <details><summary>C'est vraiment gratuit ? Ça collecte des données ?</summary><p>Oui, c'est gratuit. Le logiciel ne crée pas de compte et n'envoie aucune donnée : tout reste sur ton PC. Il se connecte seulement à Google Fonts pour afficher les polices.</p></details>
+</section>
+
+<footer>
+  <p>Soundboard 1.2.0 ·Les 12 sons de départ sont des créations originales, libres d'utilisation.</p>
+  <p>VB-Cable est un logiciel de VB-Audio Software, sans lien avec ce projet. Discord est une marque de Discord Inc., sans lien avec ce projet.</p>
+  <p>N'ajoute que des sons que tu as le droit d'utiliser.</p>
+</footer>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>

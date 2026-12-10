@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="gax" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="60" y2="60">
+  <stop offset="0" stop-color="#3be6f5"/><stop offset=".55" stop-color="#9b6bff"/><stop offset="1" stop-color="#ff4f9e"/></linearGradient></defs>
+<polygon points="32,2.5 58,17.5 58,46.5 32,61.5 6,46.5 6,17.5" fill="#0c1426" stroke="url(#gax)" stroke-width="4.5" stroke-linejoin="round"/>
+<g stroke="url(#gax)" stroke-width="5" stroke-linecap="round">
+<line x1="18" y1="28" x2="18" y2="36"/><line x1="25.5" y1="21" x2="25.5" y2="43"/><line x1="33" y1="15" x2="33" y2="49"/><line x1="40.5" y1="23" x2="40.5" y2="41"/><line x1="47" y1="29" x2="47" y2="35"/>
+</g></svg>
