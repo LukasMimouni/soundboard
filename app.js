@@ -11,6 +11,20 @@ function pulse(){
 }
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches){ pulse(); setInterval(pulse, 1800); }
 
+// vidéo YouTube : chargée seulement au clic (youtube-nocookie)
+const yt = document.getElementById("yt");
+if (yt) yt.addEventListener("click", e => {
+  e.preventDefault();
+  const f = document.createElement("iframe");
+  f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt.dataset.id)}?autoplay=1&rel=0`;
+  f.title = "Tuto Soundboard Discord";
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  const box = document.createElement("div"); box.className = "yt on"; box.appendChild(f);
+  yt.replaceWith(box);
+});
+
 // hexagones flottants
 const cv = document.getElementById("hex"), ctx = cv.getContext("2d");
 let W, H, hx = [];

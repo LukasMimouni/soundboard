@@ -252,3 +252,13 @@ footer p{margin:6px 0}
 .donate-btn{background:linear-gradient(100deg,var(--magenta),var(--violet));color:#fff;border:0;white-space:nowrap;box-shadow:0 12px 40px -10px rgba(255,79,158,.8)}
 .donate-btn:hover{box-shadow:0 16px 50px -8px rgba(255,79,158,.95)}
 @media (max-width:760px){.donate{grid-template-columns:1fr;text-align:left;padding:24px}.donate-heart{width:60px;height:60px;border-radius:18px}.donate-heart svg{width:30px;height:30px}.donate-btn{justify-self:start}}
+
+/* vidéo YouTube (clic pour charger) */
+.yt{position:relative;display:block;max-width:900px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--s1);box-shadow:0 30px 80px -30px rgba(155,107,255,.55);text-decoration:none;color:var(--fg)}
+.yt img,.yt iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
+a.yt img{transition:transform .3s,filter .3s}
+a.yt:hover img{transform:scale(1.02);filter:brightness(.85)}
+.yt-play{position:absolute;left:50%;top:50%;width:92px;height:64px;margin:-32px 0 0 -46px;border-radius:18px;background:#ff0033;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .15s}
+.yt-play svg{width:34px;height:34px;fill:#fff}
+a.yt:hover .yt-play{transform:scale(1.08)}
+.yt-note{margin-top:14px}

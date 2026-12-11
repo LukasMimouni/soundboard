@@ -24,7 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Soundboard","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.2.2","inLanguage":"fr","description":"Soundboard gratuite pour Discord : joue des sons dans ton micro et change ta voix en direct.","url":"https://lukasmimouni.github.io/soundboard/","downloadUrl":"https://github.com/LukasMimouni/soundboard/releases/latest/download/Soundboard-Setup.exe","image":"https://lukasmimouni.github.io/soundboard/icon.png","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
 </script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -36,6 +36,7 @@
 <nav>
   <a class="brand" href="#"><img src="logo.svg" alt="">SOUND <b>BOARD</b></a>
   <ul>
+    <li><a href="#video">Vidéo</a></li>
     <li><a href="#installer">Installation</a></li>
     <li><a href="#fonctions">Fonctions</a></li>
     <li><a href="#pro">Pro</a></li>
@@ -62,6 +63,17 @@
     <div class="pads" id="pads"></div>
   </div></div>
 </header>
+
+<section id="video">
+  <span class="eyebrow">Tuto vidéo · 2 min 45</span>
+  <h2>Regarde-la <b>en action</b></h2>
+  <p class="sub">Démo en vocal, changeur de voix, fonctions et installation : tout est expliqué dans la vidéo.</p>
+  <a class="yt" id="yt" href="https://www.youtube.com/watch?v=j8-EEI2Jf5s" target="_blank" rel="noopener noreferrer" data-id="j8-EEI2Jf5s" aria-label="Lire la vidéo : Soundboard Discord gratuite + changeur de voix, tuto complet">
+    <img src="video.jpg" alt="" width="1280" height="720" loading="lazy">
+    <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+  </a>
+  <p class="meta yt-note">La vidéo est hébergée sur YouTube : elle ne se charge que si tu cliques dessus.</p>
+</section>
 
 <section id="installer">
   <span class="eyebrow">Installation · 5 minutes</span>
