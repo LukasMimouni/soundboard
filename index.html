@@ -22,7 +22,7 @@
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Soundboard","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.2.1","inLanguage":"fr","description":"Soundboard gratuite pour Discord : joue des sons dans ton micro et change ta voix en direct.","url":"https://lukasmimouni.github.io/soundboard/","downloadUrl":"https://github.com/LukasMimouni/soundboard/releases/latest/download/Soundboard-Setup.exe","image":"https://lukasmimouni.github.io/soundboard/icon.png","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Soundboard","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.2.2","inLanguage":"fr","description":"Soundboard gratuite pour Discord : joue des sons dans ton micro et change ta voix en direct.","url":"https://lukasmimouni.github.io/soundboard/","downloadUrl":"https://github.com/LukasMimouni/soundboard/releases/latest/download/Soundboard-Setup.exe","image":"https://lukasmimouni.github.io/soundboard/icon.png","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
 </script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -55,7 +55,7 @@
       </a>
       <a class="btn" href="#installer">Comment l'installer ?</a>
     </div>
-    <p class="meta">Version 1.2.1 · Soundboard-Setup.exe · 23 Mo · Effets de voix inclus</p>
+    <p class="meta">Version 1.2.2 · Soundboard-Setup.exe · 23 Mo · Effets de voix inclus</p>
   </div>
   <div class="mock" aria-hidden="true"><div>
     <div class="bar"><img src="logo.svg" alt="">SOUNDBOARD<span>■ STOP</span></div>
@@ -161,6 +161,25 @@
     </div>
   </div>
   <p class="meta">Achat dans le logiciel : bouton « ★ Passer Pro », puis colle la clé reçue par e-mail.</p>
+  <aside class="donate" aria-labelledby="donate-title">
+    <div class="donate-heart" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.1 5.4 3 1.8-1.9 3.3-3 5.4-3 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>
+    </div>
+    <div class="donate-text">
+      <span class="eyebrow">Soutenir le projet</span>
+      <h3 id="donate-title">La Soundboard te fait <b>marrer</b> ?</h3>
+      <p>Offre-moi un café ☕ Chaque don, même petit, m'aide à ajouter de nouveaux sons, de nouvelles voix et des mises à jour.</p>
+      <ul class="donate-pills">
+        <li>Le montant que tu veux</li>
+        <li>Sans créer de compte</li>
+        <li>PayPal ou carte bancaire</li>
+      </ul>
+    </div>
+    <a class="btn donate-btn" href="https://ko-fi.com/lukasmimouni" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-1.6h1.5a.9.9 0 0 0 0-1.8H17V9zM3 20h15v1.5H3z"/></svg>
+      Faire un don sur Ko-fi
+    </a>
+  </aside>
 </section>
 
 <section id="faq">
@@ -172,12 +191,12 @@
   <details><summary>Comment ajouter mes propres sons ?</summary><p>Réglages ⚙ → « Ajouter des sons », puis choisis des fichiers MP3, WAV, OGG ou FLAC. Tu peux aussi ouvrir le dossier des sons (bouton « Ouvrir le dossier ») et y copier tes fichiers.</p></details>
   <details><summary>Ça marche sur Mac, sur téléphone ou dans le navigateur ?</summary><p>Non, seulement sur Windows 10 et 11 (64 bits). Un navigateur n'a pas le droit de créer un faux micro.</p></details>
   <details><summary>Comment désinstaller ?</summary><p>Paramètres Windows → Applications → Soundboard → Désinstaller. Tes sons et réglages restent dans <code>%APPDATA%\Soundboard</code> : supprime ce dossier si tu veux tout effacer. Tu peux aussi désinstaller VB-Cable avec son installateur (bouton « Remove Driver »).</p></details>
-  <details><summary>Comment être sûr que le fichier n'a pas été modifié ?</summary><p>Chaque version a une « empreinte » unique (SHA-256), affichée ici : <code class="sha">2D904C7BC447F7D9FA86BB2779AB98C9F4E6BC3BB6C0EC67EF94ACB04DBC4E77</code>. Après le téléchargement, ouvre PowerShell et tape <code>Get-FileHash $HOME\Downloads\Soundboard-Setup.exe</code>. Le résultat doit être exactement le même. S'il est différent, ne lance pas le fichier.</p></details>
+  <details><summary>Comment être sûr que le fichier n'a pas été modifié ?</summary><p>Chaque version a une « empreinte » unique (SHA-256), affichée ici : <code class="sha">AB77CEDC9B35797C2A37298DF28A95F79F15F8C6EB5986F5CD824B13231559FE</code>. Après le téléchargement, ouvre PowerShell et tape <code>Get-FileHash $HOME\Downloads\Soundboard-Setup.exe</code>. Le résultat doit être exactement le même. S'il est différent, ne lance pas le fichier.</p></details>
   <details><summary>C'est vraiment gratuit ? Ça collecte des données ?</summary><p>Oui, c'est gratuit. Le logiciel ne crée pas de compte et n'envoie aucune donnée : tout reste sur ton PC. Il se connecte seulement à Google Fonts pour afficher les polices.</p></details>
 </section>
 
 <footer>
-  <p>Soundboard 1.2.1 ·Les 12 sons de départ sont des créations originales, libres d'utilisation.</p>
+  <p>Soundboard 1.2.2 ·Les 12 sons de départ sont des créations originales, libres d'utilisation.</p>
   <p>VB-Cable est un logiciel de VB-Audio Software, sans lien avec ce projet. Discord est une marque de Discord Inc., sans lien avec ce projet.</p>
   <p>N'ajoute que des sons que tu as le droit d'utiliser.</p>
 </footer>

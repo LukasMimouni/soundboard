@@ -236,3 +236,19 @@ footer p{margin:6px 0}
 .eyebrow.gold{color:var(--gold)}
 .hash{margin-top:14px;font:500 12px/1.5 var(--mono);color:var(--dim);word-break:break-all}
 .hash code{font-size:11.5px}
+
+/* dons */
+.donate{position:relative;overflow:hidden;max-width:820px;margin-top:28px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:26px;padding:28px 30px;border-radius:20px;border:1px solid rgba(255,79,158,.45);background:radial-gradient(120% 140% at 0% 0%,rgba(255,79,158,.16),transparent 55%),radial-gradient(90% 120% at 100% 100%,rgba(155,107,255,.18),transparent 60%),var(--s1);box-shadow:0 24px 70px -34px rgba(255,79,158,.75)}
+.donate::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;pointer-events:none}
+.donate-heart{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(140deg,var(--magenta),var(--violet));box-shadow:0 12px 36px -8px rgba(255,79,158,.8)}
+.donate-heart svg{width:38px;height:38px;fill:#fff;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.18)}24%{transform:scale(1)}36%{transform:scale(1.12)}48%{transform:scale(1)}}
+.donate-text h3{margin:6px 0 6px;font:700 24px var(--display)}
+.donate-text h3 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.donate-text p{margin:0;color:var(--muted);font-size:16px;max-width:460px}
+.donate-pills{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}
+.donate-pills li{font:600 13px var(--body);color:var(--fg);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.donate-pills li::before{content:"✓ ";color:var(--magenta)}
+.donate-btn{background:linear-gradient(100deg,var(--magenta),var(--violet));color:#fff;border:0;white-space:nowrap;box-shadow:0 12px 40px -10px rgba(255,79,158,.8)}
+.donate-btn:hover{box-shadow:0 16px 50px -8px rgba(255,79,158,.95)}
+@media (max-width:760px){.donate{grid-template-columns:1fr;text-align:left;padding:24px}.donate-heart{width:60px;height:60px;border-radius:18px}.donate-heart svg{width:30px;height:30px}.donate-btn{justify-self:start}}
