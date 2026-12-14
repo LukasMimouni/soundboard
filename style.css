@@ -188,6 +188,10 @@ kbd,code{font:600 13px var(--mono);background:var(--s3);border:1px solid var(--l
 .warn b{color:var(--gold)}
 .tip{margin-top:14px;padding:14px 16px;border-radius:12px;border:1px solid rgba(59,230,245,.35);background:rgba(59,230,245,.06);font-size:15px}
 .tip b{color:var(--cyan)}
+.ok{margin-top:14px;padding:14px 16px;border-radius:12px;border:1px solid rgba(61,220,132,.45);background:rgba(61,220,132,.08);font-size:15px}
+.ok b{color:#3ddc84}
+.alt{margin-top:12px;font-size:14px;color:var(--dim)}
+.alt a{color:var(--cyan)}
 .settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0 4px}
 .settings div{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
 .settings span{display:block;font:600 11px var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
