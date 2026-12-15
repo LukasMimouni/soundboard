@@ -217,6 +217,8 @@ body{background:transparent}
 #reseaux{background:linear-gradient(180deg,transparent,rgba(255,79,158,.08) 50%,transparent)}
 .end{background:radial-gradient(60% 70% at 50% 60%,rgba(155,107,255,.22),transparent 70%)}
 
+html.lite .btn.p::after,html.lite .beam,html.lite .app::before,html.lite .key,html.lite .av::after,html.lite .dock a::after,html.lite .sc::before,html.lite .dc::after,html.lite .dc .ico,html.lite .dc .on b,html.lite .marq .tr,html.lite .fly,html.lite .pc.pro,html.lite .aurora i{animation:none!important}
+html.lite *{backdrop-filter:none!important}html.lite nav{background:rgba(10,14,23,.94)}html.lite .spot{display:none}html.lite .app{transform:rotateX(12deg) rotateY(-6deg)!important;transition:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 .w,.rv,.cta,.trust,.lead,.stage3d{opacity:1!important;transform:none!important;filter:none!important}}
 </style></head>
 <body>
@@ -372,8 +374,11 @@ const vbs=[...document.querySelectorAll("#vb span")];let vbi=1;setInterval(()=>{
 const app=document.getElementById("app"),spot=document.getElementById("spot");let mx=.5,my=.3;
 addEventListener("pointermove",e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight;spot.style.left=e.clientX+"px";spot.style.top=e.clientY+"px"});
 document.querySelectorAll(".fc").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")}));
+// mode léger : PC sans carte graphique ou qui rame -> on coupe les animations en boucle
+const H=document.documentElement;try{const g=document.createElement("canvas").getContext("webgl"),d=g&&g.getExtension("WEBGL_debug_renderer_info"),rn=d?g.getParameter(d.UNMASKED_RENDERER_WEBGL):"";if(!g||/Basic Render|SwiftShader|llvmpipe|Software/i.test(rn))H.classList.add("lite")}catch(e){}
+setTimeout(()=>{if(H.classList.contains("lite"))return;let n=0,t0=performance.now();(function f(t){n++;if(t-t0<1200)requestAnimationFrame(f);else if(!document.hidden&&n/((t-t0)/1000)<35)H.classList.add("lite")})(t0)},1800);
 const vis=new Map();const vio=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)));[app,wv].forEach(x=>vio.observe(x));
-function loop(t){requestAnimationFrame(loop);if(document.hidden)return;const sc=Math.min(1,scrollY/600);if(vis.get(app)){
+function loop(t){requestAnimationFrame(loop);if(document.hidden||H.classList.contains("lite"))return;const sc=Math.min(1,scrollY/600);if(vis.get(app)){
   app.style.transform=`rotateX(${18-18*sc+(my-.5)*-8}deg) rotateY(${-10+10*sc+(mx-.5)*14}deg) translateY(${-40*sc}px)`;
   level*=.94;vb.forEach((b,i)=>b.style.height=Math.max(15,Math.min(100,(level*(.5+.5*Math.sin(t/60+i*1.7))+.08)*100))+"%")}
   if(vis.get(wv)){const amp=[.35,.9,.6,.5][vbi];wb.forEach((b,i)=>b.style.height=Math.max(8,(Math.abs(Math.sin(t/(vbi==1?90:vbi==3?260:160)+i*.7))*amp*Math.sin(Math.PI*(i+.5)/22))*100)+"%")}}
