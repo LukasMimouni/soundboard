@@ -217,7 +217,7 @@ body{background:transparent}
 #reseaux{background:linear-gradient(180deg,transparent,rgba(255,79,158,.08) 50%,transparent)}
 .end{background:radial-gradient(60% 70% at 50% 60%,rgba(155,107,255,.22),transparent 70%)}
 
-html.lite .btn.p::after,html.lite .beam,html.lite .app::before,html.lite .key,html.lite .av::after,html.lite .dock a::after,html.lite .sc::before,html.lite .dc::after,html.lite .dc .ico,html.lite .dc .on b,html.lite .marq .tr,html.lite .fly,html.lite .pc.pro,html.lite .aurora i{animation:none!important}
+html.lite .beam,html.lite .app::before,html.lite .sc::before,html.lite .aurora i{animation:none!important}
 html.lite *{backdrop-filter:none!important}html.lite nav{background:rgba(10,14,23,.94)}html.lite .spot{display:none}html.lite .app{transform:rotateX(12deg) rotateY(-6deg)!important;transition:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 .w,.rv,.cta,.trust,.lead,.stage3d{opacity:1!important;transform:none!important;filter:none!important}}
 </style></head>
@@ -337,7 +337,7 @@ const h1=document.getElementById("h1");let wi=0;
   const frag=document.createDocumentFragment();words.forEach(w=>{const s=document.createElement("span");s.className="w "+cls;s.textContent=w;s.style.animationDelay=(.25+wi++*.11)+"s";frag.append(s," ")});n.replaceWith(frag)});
 
 // sons synthétisés (aucun fichier, rien à télécharger)
-let AC,master;const ac=()=>{if(!AC){AC=new AudioContext();master=AC.createGain();master.gain.value=.85;master.connect(AC.destination)}return AC};
+let AC,master;const ac=()=>{if(!AC){AC=new AudioContext({latencyHint:"interactive"});master=AC.createGain();master.gain.value=.85;master.connect(AC.destination)}return AC};
 function tone(f,t,d,type="sine",v=.3,f2){const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t);
   if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+t+d);g.gain.setValueAtTime(0,a.currentTime+t);g.gain.linearRampToValueAtTime(v,a.currentTime+t+.008);
   g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+d);o.connect(g).connect(master);o.start(a.currentTime+t);o.stop(a.currentTime+t+d+.05)}
@@ -356,7 +356,7 @@ const PADS=[["Ding","🔔","#3be6f5","ding",1.2],["Ba dum tss","🥁","#ff4f9e",
   ["Boing","🌀","#3ddc84","boing",.6],["Trombone","🎺","#9b6bff","sad",1.4],["Buzzer","❌","#ff5f6d","buzz",.7],["Pièce","🪙","#f3b94c","coin",.5]];
 const padsEl=document.getElementById("pads");let level=0;
 const els=PADS.map(([n,e,c,k,d],i)=>{const p=document.createElement("div");p.className="pad";p.style.setProperty("--c",c);
-  p.innerHTML=`<kbd>${i+1}</kbd><em>${e}</em>${n}<div class="pg"></div>`;p.onclick=()=>play(i);padsEl.append(p);return p});
+  p.innerHTML=`<kbd>${i+1}</kbd><em>${e}</em>${n}<div class="pg"></div>`;p.addEventListener("pointerdown",e=>{if(e.button===0)play(i)});padsEl.append(p);return p});
 function play(i){const [, , ,k,d]=PADS[i],p=els[i];if(ac().state==="suspended")AC.resume();SND[k]();level=1;
   p.classList.add("on");const pg=p.querySelector(".pg");pg.style.transition="none";pg.style.width="0";requestAnimationFrame(()=>{pg.style.transition=`width ${d}s linear`;pg.style.width="100%"});
   clearTimeout(p._t);p._t=setTimeout(()=>{p.classList.remove("on");pg.style.transition="none";pg.style.width="0"},d*1000)}
@@ -366,6 +366,7 @@ document.getElementById("stop").onclick=()=>{if(AC){master.disconnect();master=A
 const vol=document.getElementById("vol"),vb=[...Array(6)].map(()=>vol.appendChild(document.createElement("b")));
 // démo auto tant que personne n'a cliqué
 let touched=false;addEventListener("pointerdown",()=>touched=true,{once:true});
+const wake=()=>{ac();if(AC.state==="suspended")AC.resume()};["pointerdown","keydown","touchstart"].forEach(ev=>addEventListener(ev,wake,{once:true,capture:true}));
 let demoI=0;setInterval(()=>{if(touched)return;const p=els[demoI++%els.length];p.classList.add("on");setTimeout(()=>p.classList.remove("on"),600)},1400);
 // onde du changeur de voix
 const wv=document.getElementById("wv"),wb=[...Array(22)].map(()=>wv.appendChild(document.createElement("b")));
@@ -378,7 +379,7 @@ document.querySelectorAll(".fc").forEach(c=>c.addEventListener("pointermove",e=>
 const H=document.documentElement;try{const g=document.createElement("canvas").getContext("webgl"),d=g&&g.getExtension("WEBGL_debug_renderer_info"),rn=d?g.getParameter(d.UNMASKED_RENDERER_WEBGL):"";if(!g||/Basic Render|SwiftShader|llvmpipe|Software/i.test(rn))H.classList.add("lite")}catch(e){}
 setTimeout(()=>{if(H.classList.contains("lite"))return;let n=0,t0=performance.now();(function f(t){n++;if(t-t0<1200)requestAnimationFrame(f);else if(!document.hidden&&n/((t-t0)/1000)<35)H.classList.add("lite")})(t0)},1800);
 const vis=new Map();const vio=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)));[app,wv].forEach(x=>vio.observe(x));
-function loop(t){requestAnimationFrame(loop);if(document.hidden||H.classList.contains("lite"))return;const sc=Math.min(1,scrollY/600);if(vis.get(app)){
+function loop(t){requestAnimationFrame(loop);if(document.hidden)return;const sc=Math.min(1,scrollY/600),L=H.classList.contains("lite");if(vis.get(app)){if(!L)
   app.style.transform=`rotateX(${18-18*sc+(my-.5)*-8}deg) rotateY(${-10+10*sc+(mx-.5)*14}deg) translateY(${-40*sc}px)`;
   level*=.94;vb.forEach((b,i)=>b.style.height=Math.max(15,Math.min(100,(level*(.5+.5*Math.sin(t/60+i*1.7))+.08)*100))+"%")}
   if(vis.get(wv)){const amp=[.35,.9,.6,.5][vbi];wb.forEach((b,i)=>b.style.height=Math.max(8,(Math.abs(Math.sin(t/(vbi==1?90:vbi==3?260:160)+i*.7))*amp*Math.sin(Math.PI*(i+.5)/22))*100)+"%")}}
@@ -402,7 +403,7 @@ const EMO=["😂","🔊","💥","🤣","✨","🔥"];
 function pops(x,y){for(let k=0;k<5;k++){const e=document.createElement("span");e.className="pop";e.textContent=EMO[(Math.random()*EMO.length)|0];
   e.style.left=x+"px";e.style.top=y+"px";e.style.setProperty("--dx",(Math.random()*160-80)+"px");e.style.setProperty("--r",(Math.random()*80-40)+"deg");
   e.style.animationDelay=k*.04+"s";document.body.append(e);setTimeout(()=>e.remove(),1300)}}
-els.forEach(p=>p.addEventListener("click",()=>{const r=p.getBoundingClientRect();pops(r.left+r.width/2,r.top+r.height/2)}));
+els.forEach(p=>p.addEventListener("pointerdown",()=>{const r=p.getBoundingClientRect();pops(r.left+r.width/2,r.top+r.height/2)}));
 addEventListener("keydown",e=>{const n=+e.key;if(n>=1&&n<=8){const r=els[n-1].getBoundingClientRect();pops(r.left+r.width/2,r.top+r.height/2)}});
 // cartes fonctions qui s'inclinent sous la souris
 document.querySelectorAll(".fc").forEach(c=>{c.addEventListener("pointermove",e=>{if(!c.classList.contains("in"))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
