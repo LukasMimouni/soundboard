@@ -1,10 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Soundboard gratuite pour Discord + changeur de voix | Windows</title>
-<meta name="description" content="Soundboard gratuite pour Discord sur Windows : joue des sons et des memes dans ton micro, et change ta voix en direct (robot, démon, écureuil…). Téléchargement et guide d'installation.">
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soundboard — balance tes sons sur Discord</title>
+<meta name="description" content="Soundboard gratuite pour Discord sur PC : tes propres sons, changeur de voix, raccourcis en jeu. Sans bot, sans Nitro.">
 <link rel="canonical" href="https://lukasmimouni.github.io/soundboard/">
 <meta name="theme-color" content="#0a0e17">
 <meta name="google-site-verification" content="ccKgkiwRCjoxVBRHV75jPJajbBcyQQccJ0THhYOhzpg">
@@ -24,203 +22,387 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Soundboard","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.2.2","inLanguage":"fr","description":"Soundboard gratuite pour Discord : joue des sons dans ton micro et change ta voix en direct.","url":"https://lukasmimouni.github.io/soundboard/","downloadUrl":"https://apps.microsoft.com/detail/9N2PPNP5DKWH","image":"https://lukasmimouni.github.io/soundboard/icon.png","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
 </script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="stylesheet" href="style.css">
-</head>
+<style>
+@font-face{font-family:"Chakra Petch";font-weight:700;src:url(fonts/ChakraPetch-700-latin.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:600;src:url(fonts/ChakraPetch-600-latin.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;src:url(fonts/Barlow-500-latin.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;src:url(fonts/Barlow-600-latin.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;src:url(fonts/JetBrainsMono-700-latin.woff2) format("woff2")}
+:root{--bg:#06080e;--s1:#0f1522;--s2:#151d2e;--line:rgba(255,255,255,.08);--fg:#eef2fa;--mut:#8b96b0;
+  --cy:#3be6f5;--vi:#9b6bff;--ma:#ff4f9e;--go:#f3b94c;--gr:#3ddc84;--grad:linear-gradient(100deg,var(--cy),var(--vi) 50%,var(--ma))}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--fg);font:500 18px/1.55 "Barlow",system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.d{font-family:"Chakra Petch",system-ui,sans-serif;font-weight:700;line-height:1.02;letter-spacing:-.01em}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font:700 13px "JetBrains Mono";letter-spacing:.22em;text-transform:uppercase;color:var(--cy)}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+/* grain + spot */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
+.spot{position:fixed;width:900px;height:900px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(155,107,255,.16),transparent 60%);transform:translate(-50%,-50%);transition:opacity .3s}
+/* nav */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:26px;
+  padding:10px 12px 10px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(10,14,23,.6);backdrop-filter:blur(16px)}
+nav .lg{display:flex;align-items:center;gap:10px;font:700 16px "Chakra Petch";letter-spacing:.12em}
+nav .lg i{width:22px;height:22px;border-radius:7px;background:var(--grad)}
+nav .lk{display:flex;gap:22px;color:var(--mut);font-size:15px}nav .lk a:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:14px;font:700 17px "Chakra Petch";letter-spacing:.02em;position:relative;overflow:hidden;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--grad);color:#06080e;box-shadow:0 18px 50px -14px rgba(155,107,255,.8)}
+.btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.btn.o{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03)}
+nav .btn{height:40px;padding:0 18px;font-size:14px;border-radius:999px}
+/* hero */
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;padding:140px 0 80px;overflow:hidden}
+.beam{position:absolute;top:-20%;left:50%;width:140%;height:140%;transform:translateX(-50%);pointer-events:none;
+  background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,rgba(59,230,245,.10) 175deg,rgba(155,107,255,.18) 180deg,rgba(255,79,158,.10) 185deg,transparent 200deg);filter:blur(20px);animation:beam 9s ease-in-out infinite alternate}
+@keyframes beam{to{transform:translateX(-50%) rotate(6deg)}}
+.hero h1{font-size:clamp(46px,8.4vw,118px);text-align:center}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(60px) rotate(-6deg);filter:blur(12px);animation:wIn .9s cubic-bezier(.2,.9,.25,1.2) forwards}
+@keyframes wIn{to{opacity:1;transform:none;filter:none}}
+.hero p.lead{max-width:620px;margin:22px auto 0;text-align:center;color:#c2cbe0;font-size:20px;opacity:0;animation:fade .8s .9s forwards}
+.cta{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap;opacity:0;animation:fade .8s 1.1s forwards}
+.trust{display:flex;gap:22px;justify-content:center;margin-top:20px;color:var(--mut);font-size:14px;opacity:0;animation:fade .8s 1.3s forwards}
+.trust b{color:var(--gr)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* app 3D */
+.stage3d{perspective:1600px;margin-top:70px;opacity:0;animation:fade 1.2s 1.2s forwards}
+.app{width:min(880px,92vw);margin:0 auto;border-radius:26px;padding:22px;position:relative;transform-style:preserve-3d;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 80px 160px -60px rgba(155,107,255,.55),0 0 0 1px rgba(0,0,0,.4) inset;backdrop-filter:blur(10px);
+  transform:rotateX(18deg) rotateY(-10deg);transition:transform .25s ease-out}
+.app::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.13) 48%,transparent 60%);background-size:250% 100%;animation:sweep 5s ease-in-out infinite}
+@keyframes sweep{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
+.app .bar{display:flex;align-items:center;gap:10px;font:700 15px "Chakra Petch";letter-spacing:.14em;color:#cfd6e8}
+.app .bar i{width:18px;height:18px;border-radius:6px;background:var(--grad)}
+.app .bar .vol{margin-left:auto;display:flex;align-items:end;gap:3px;height:18px}
+.app .bar .vol b{width:4px;border-radius:2px;background:var(--gr);height:20%;transition:height .08s}
+.app .bar .st{font:700 11px "JetBrains Mono";color:#ff8a8a;border:1px solid rgba(255,100,100,.4);padding:3px 8px;border-radius:7px;cursor:pointer}
+.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;transform:translateZ(40px)}
+.pad{position:relative;overflow:hidden;height:96px;border-radius:16px;background:var(--s2);border:1px solid var(--line);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:600 15px "Barlow";color:#dde3f1;user-select:none;transition:transform .12s,border-color .2s,box-shadow .2s}
+.pad:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent);transform:translateY(-2px)}
+.pad em{font-style:normal;font-size:26px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.pad .pg{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--grad)}
+.pad.on{border-color:var(--c);box-shadow:0 0 40px -8px var(--c),inset 0 0 30px -12px var(--c);transform:scale(.97)}
+.pad kbd{position:absolute;top:7px;right:9px;font:700 10px "JetBrains Mono";color:var(--mut)}
+.hint{text-align:center;color:var(--mut);font-size:14px;margin-top:18px}
+.hint b{color:var(--fg)}
+/* sections */
+section{position:relative;padding:130px 0}
+.h2{font-size:clamp(38px,5.4vw,72px);margin-top:14px}
+.rv{opacity:0;transform:translateY(50px);filter:blur(8px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+.rv.in{opacity:1;transform:none;filter:none}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.fc{position:relative;border-radius:24px;padding:28px;background:linear-gradient(170deg,var(--s1),#0a0f19);border:1px solid var(--line);overflow:hidden;min-height:360px}
+.fc::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;padding:1px;
+  background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(155,107,255,.55),transparent 45%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.fc h3{font:700 26px "Chakra Petch";margin-top:22px}.fc p{color:var(--mut);margin-top:8px}
+.demo{height:170px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+.wv{display:flex;align-items:center;gap:5px;height:100px}.wv b{width:6px;border-radius:4px;background:linear-gradient(var(--go),var(--vi));height:20%}
+.vb{position:absolute;bottom:10px;display:flex;gap:6px}.vb span{font:600 12px "Barlow";padding:4px 10px;border-radius:999px;background:var(--s2);border:1px solid var(--line);color:var(--mut)}
+.vb span.on{color:#06080e;background:var(--go);border-color:var(--go)}
+.key{display:grid;place-items:center;width:110px;height:110px;border-radius:22px;background:linear-gradient(#273450,#141c2c);border:2px solid #3a4a6c;box-shadow:0 10px 0 #0b1120;font:700 44px "JetBrains Mono";animation:kp 2.4s infinite}
+@keyframes kp{0%,40%,100%{transform:none;box-shadow:0 10px 0 #0b1120}45%,55%{transform:translateY(8px);box-shadow:0 2px 0 #0b1120,0 0 60px 10px rgba(59,230,245,.6)}}
+.avs{display:flex;gap:26px}.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 26px "Chakra Petch";position:relative}
+.av::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--gr);opacity:0;animation:talk 2.4s infinite}
+.av:nth-child(2)::after{animation-delay:.8s}.av:nth-child(3)::after{animation-delay:1.6s}
+@keyframes talk{0%,100%{opacity:0;transform:scale(.9)}15%,35%{opacity:1;transform:none;box-shadow:0 0 20px var(--gr)}}
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;counter-reset:s}
+.step{border-top:1px solid var(--line);padding-top:26px}
+.step b{font:700 15px "JetBrains Mono";color:var(--cy)}.step h3{font:700 28px "Chakra Petch";margin:10px 0 6px}.step p{color:var(--mut)}
+/* prix */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
+.pc{border-radius:26px;padding:36px;border:1px solid var(--line);background:var(--s1)}
+.pc.pro{background:linear-gradient(var(--s1),var(--s1)) padding-box,var(--grad) border-box;border:2px solid transparent;position:relative}
+.pc .tg{font:700 12px "JetBrains Mono";letter-spacing:.2em;color:var(--mut)}
+.pc .amt{font:700 64px "Chakra Petch";margin:10px 0 4px}.pc .amt small{font-size:18px;color:var(--mut);font-weight:600}
+.pc ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px}.pc li::before{content:"✓";color:var(--gr);font-weight:700;margin-right:10px}
+.badge{position:absolute;top:-14px;right:26px;font:700 12px "JetBrains Mono";letter-spacing:.14em;padding:6px 12px;border-radius:999px;background:var(--grad);color:#06080e}
+/* fin */
+.end{text-align:center;padding:170px 0}
+.end .h2{font-size:clamp(44px,7vw,100px)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a:hover{color:var(--fg)}
+@media(max-width:860px){nav .lk{display:none}.feat,.steps{grid-template-columns:1fr}}
+@media(max-width:620px){.price{grid-template-columns:1fr}}
+@media(max-width:860px){.pads{grid-template-columns:repeat(3,1fr)}.pad{height:82px}}
+/* ===== réseaux ===== */
+.ico{width:22px;height:22px;fill:currentColor;flex:none}
+nav .so{display:flex;gap:6px}nav .so a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#cfd6e8;background:rgba(255,255,255,.05);transition:.2s}
+nav .so a:hover{color:#fff;background:var(--c);transform:translateY(-2px) rotate(-8deg)}nav .so .ico{width:17px;height:17px}
+.dock{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px;opacity:0;animation:dockIn .8s 1.6s forwards}
+@keyframes dockIn{from{opacity:0;transform:translate(-40px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
+.dock a{position:relative;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;background:var(--c);box-shadow:0 10px 30px -8px var(--c);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.dock a:hover{transform:scale(1.15) rotate(-6deg)}
+.dock a span{position:absolute;left:66px;white-space:nowrap;font:700 14px "Chakra Petch";padding:6px 12px;border-radius:10px;background:#0f1522;border:1px solid var(--line);opacity:0;transform:translateX(-8px);transition:.2s;pointer-events:none}
+.dock a:hover span{opacity:1;transform:none}
+.dock a::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--c);animation:ping 2.8s infinite}
+.dock a:nth-child(2)::after{animation-delay:.7s}.dock a:nth-child(3)::after{animation-delay:1.4s}.dock a:nth-child(4)::after{animation-delay:2.1s}
+@keyframes ping{0%{opacity:.8;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.6)}}
+.heroso{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap;opacity:0;animation:fade .8s 1.45s forwards}
+.heroso a{display:flex;align-items:center;gap:9px;height:46px;padding:0 18px 0 14px;border-radius:999px;font:700 15px "Chakra Petch";color:#fff;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);transition:.25s}
+.heroso a:hover{background:var(--c);transform:translateY(-3px);box-shadow:0 14px 34px -10px var(--c)}
+.socs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.sc{position:relative;border-radius:28px;padding:30px 26px 26px;overflow:hidden;isolation:isolate;min-height:300px;display:flex;flex-direction:column;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--c) 26%,#0f1522),#0b0f18 70%);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);transition:transform .35s cubic-bezier(.2,.9,.3,1.3),box-shadow .35s}
+.sc:hover{transform:translateY(-10px) rotate(-1.2deg);box-shadow:0 40px 80px -30px var(--c)}
+.sc::before{content:"";position:absolute;width:240px;height:240px;right:-70px;top:-70px;border-radius:50%;background:var(--c);filter:blur(60px);opacity:.45;z-index:-1;animation:blob 6s ease-in-out infinite alternate}
+@keyframes blob{to{transform:translate(-50px,40px) scale(1.25)}}
+.sc .big{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:0 16px 40px -10px var(--c);transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
+.sc:hover .big{transform:scale(1.12) rotate(-10deg)}.sc .big .ico{width:38px;height:38px}
+.sc h3{font:700 30px "Chakra Petch";margin-top:22px}.sc .hd{font:700 14px "JetBrains Mono";color:color-mix(in srgb,var(--c) 70%,#fff);margin-top:2px}
+.sc p{color:#b3bdd3;margin-top:12px;font-size:16px;flex:1}
+.sc .go{margin-top:20px;display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 18px;border-radius:14px;background:var(--c);color:#fff;font:700 16px "Chakra Petch"}
+.sc .go i{font-style:normal;transition:transform .3s}.sc:hover .go i{transform:translateX(6px)}
+.dc{margin-top:22px;border-radius:30px;padding:38px 40px;display:flex;align-items:center;gap:34px;flex-wrap:wrap;position:relative;overflow:hidden;
+  background:linear-gradient(110deg,#5865f2,#7b5cf0 55%,#ff4f9e);box-shadow:0 40px 100px -40px #5865f2}
+.dc::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-100%);animation:shine 4s ease-in-out infinite}
+.dc .ico{width:70px;height:70px;color:#fff;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
+.dc h3{font:700 34px "Chakra Petch";color:#fff}.dc p{color:rgba(255,255,255,.85)}
+.dc .btn{background:#fff;color:#3b3fd0;margin-left:auto;position:relative;z-index:2}
+.dc .on{display:inline-flex;align-items:center;gap:8px;font:700 13px "JetBrains Mono";color:#fff;background:rgba(0,0,0,.2);padding:5px 12px;border-radius:999px;margin-bottom:8px}
+.dc .on b{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84;animation:blink 1.4s infinite}@keyframes blink{50%{opacity:.3}}
+footer .fs{display:flex;gap:10px}footer .fs a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.05);color:#cfd6e8;transition:.2s}
+footer .fs a:hover{background:var(--c);color:#fff;transform:translateY(-3px)}footer .fs .ico{width:18px;height:18px}
+/* ===== animations en plus ===== */
+.marq{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.015);padding:18px 0;transform:rotate(-2deg) scale(1.04);margin:40px 0 -40px}
+.marq .tr{display:flex;gap:46px;width:max-content;animation:marq 26s linear infinite;font:700 30px "Chakra Petch";white-space:nowrap}
+.marq .tr span{display:flex;align-items:center;gap:14px;color:#dfe5f3}.marq .tr span:nth-child(3n+2){color:transparent;-webkit-text-stroke:1.4px #8b96b0}
+@keyframes marq{to{transform:translateX(-50%)}}
+.fly{position:absolute;font-size:44px;pointer-events:none;z-index:1;opacity:.55;animation:fly 9s ease-in-out infinite;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+@keyframes fly{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-34px) rotate(10deg)}}
+.pop{position:fixed;pointer-events:none;z-index:90;font-size:30px;animation:popU 1s ease-out forwards}
+@keyframes popU{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% - 120px)) scale(1.3) rotate(var(--r))}}
+.h2 .ww{display:inline-block;opacity:0;transform:translateY(.6em) rotate(4deg);transition:transform .7s cubic-bezier(.2,.9,.3,1.25),opacity .5s}
+.in .ww,.h2.in .ww{opacity:1;transform:none}
+.pc.pro{background:linear-gradient(var(--s1),var(--s1)) padding-box,conic-gradient(from var(--a,0deg),var(--cy),var(--vi),var(--ma),var(--cy)) border-box;animation:spin 5s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes spin{to{--a:360deg}}
+.step{position:relative}.step::before{content:"";position:absolute;top:-1px;left:0;height:2px;width:0;background:var(--grad);transition:width 1.2s cubic-bezier(.2,.8,.2,1) .3s}
+.step.in::before{width:100%}
+.step b{display:inline-block;transition:transform .5s cubic-bezier(.3,1.8,.5,1) .5s;transform:scale(0)}.step.in b{transform:none}
+.fc{transform-style:preserve-3d;transition:opacity .9s,transform .5s cubic-bezier(.2,.8,.2,1),filter .9s}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--grad);z-index:60;box-shadow:0 0 12px rgba(155,107,255,.8)}
+@media(max-width:1380px){.dock{display:none}}
+@media(max-width:860px){.socs{grid-template-columns:1fr 1fr}.dc .btn{margin-left:0}.fly{font-size:30px}.fly:nth-of-type(n+3){display:none}nav{gap:14px}}
+@media(max-width:560px){nav .so{display:none}}
+@media(max-width:520px){.socs{grid-template-columns:1fr}.sc{min-height:0}.pads{grid-template-columns:1fr 1fr}.pad{height:74px;flex-direction:row;gap:10px}.pad em{width:36px;height:36px;font-size:20px}.trust{flex-wrap:wrap;gap:8px 16px}}
+.pc .amt{line-height:1.1}.pc .amt small{display:inline-block;white-space:nowrap;line-height:1.3}
+@media(max-width:620px){.pc .amt small{display:block;margin-top:6px}}
+/* ===== fond coloré ===== */
+html{background:#070912}
+body{background:transparent}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.42;will-change:transform}
+.aurora i:nth-child(1){width:70vw;height:70vw;left:-20vw;top:-25vw;background:#1fa3b8;animation:au1 22s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:60vw;height:60vw;right:-18vw;top:10vh;background:#6b3fd6;animation:au2 26s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:55vw;height:55vw;left:15vw;bottom:-30vw;background:#c2337a;opacity:.34;animation:au3 30s ease-in-out infinite alternate}
+.aurora i:nth-child(4){width:35vw;height:35vw;right:10vw;bottom:5vh;background:#d9a03a;opacity:.18;animation:au1 24s ease-in-out infinite alternate-reverse}
+@keyframes au1{to{transform:translate(18vw,22vh) scale(1.15)}}
+@keyframes au2{to{transform:translate(-22vw,30vh) scale(.9)}}
+@keyframes au3{to{transform:translate(12vw,-35vh) scale(1.2)}}
+.aurora::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;-webkit-mask:radial-gradient(80% 70% at 50% 40%,#000 20%,transparent 80%)}
+#fonctions{background:linear-gradient(180deg,transparent,rgba(59,230,245,.06) 40%,transparent)}
+#install{background:linear-gradient(180deg,transparent,rgba(155,107,255,.08) 50%,transparent)}
+#prix{background:linear-gradient(180deg,transparent,rgba(243,185,76,.06) 50%,transparent)}
+#reseaux{background:linear-gradient(180deg,transparent,rgba(255,79,158,.08) 50%,transparent)}
+.end{background:radial-gradient(60% 70% at 50% 60%,rgba(155,107,255,.22),transparent 70%)}
+.fc,.pc,.step{backdrop-filter:blur(6px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 .w,.rv,.cta,.trust,.lead,.stage3d{opacity:1!important;transform:none!important;filter:none!important}}
+</style></head>
 <body>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<canvas id="hex" aria-hidden="true"></canvas>
-
-<div class="wrap">
-<nav>
-  <a class="brand" href="#"><img src="logo.svg" alt="">SOUND <b>BOARD</b></a>
-  <ul>
-    <li><a href="#video">Vidéo</a></li>
-    <li><a href="#installer">Installation</a></li>
-    <li><a href="#fonctions">Fonctions</a></li>
-    <li><a href="#pro">Pro</a></li>
-    <li><a href="#faq">FAQ</a></li>
-  </ul>
-</nav>
-
-<header class="hero">
-  <div>
-    <span class="eyebrow">Gratuit · Windows 10 / 11</span>
-    <h1>Balance tes sons <b>en vocal Discord.</b></h1>
-    <p class="lead">Un clic sur un son et tes amis l'entendent directement dans ta voix. Change ta voix en robot, démon ou écureuil, en direct. Pas de bot, pas de Nitro : ça marche dans n'importe quel salon vocal.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://apps.microsoft.com/detail/9N2PPNP5DKWH?hl=fr-FR&amp;gl=FR" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
-        Télécharger sur le Microsoft Store
-      </a>
-      <a class="btn" href="#installer">Comment l'installer ?</a>
-    </div>
-    <p class="meta">Version 1.2.2 · Gratuit · Windows 10 / 11 · Effets de voix inclus</p>
-    <div class="ok" style="max-width:540px;margin-top:18px;font-size:14px">✅ <b>Officiellement sur le Microsoft Store.</b> Vérifiée par Microsoft, installation en un clic, plus de message « Windows a protégé votre PC ».</div>
-    <p class="alt">Tu préfères le fichier d'installation ? <a href="https://github.com/LukasMimouni/soundboard/releases/latest/download/Soundboard-Setup.exe">Soundboard-Setup.exe (23 Mo)</a></p>
-  </div>
-  <div class="mock" aria-hidden="true"><div>
-    <div class="bar"><img src="logo.svg" alt="">SOUNDBOARD<span>■ STOP</span></div>
-    <div class="pads" id="pads"></div>
-  </div></div>
-</header>
-
-<section id="video">
-  <span class="eyebrow">Tuto vidéo · 2 min 45</span>
-  <h2>Regarde-la <b>en action</b></h2>
-  <p class="sub">Démo en vocal, changeur de voix, fonctions et installation : tout est expliqué dans la vidéo.</p>
-  <a class="yt" id="yt" href="https://www.youtube.com/watch?v=j8-EEI2Jf5s" target="_blank" rel="noopener noreferrer" data-id="j8-EEI2Jf5s" aria-label="Lire la vidéo : Soundboard Discord gratuite + changeur de voix, tuto complet">
-    <img src="video.jpg" alt="" width="1280" height="720" loading="lazy">
-    <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-  </a>
-  <p class="meta yt-note">La vidéo est hébergée sur YouTube : elle ne se charge que si tu cliques dessus.</p>
-</section>
-
-<section id="installer">
-  <span class="eyebrow">Installation · 5 minutes</span>
-  <h2>Installe-la en <b>4 étapes</b></h2>
-  <p class="sub">Suis les étapes dans l'ordre. Tu n'as à le faire qu'une seule fois.</p>
-
-  <div class="steps">
-    <article class="step"><div>
-      <h3>Installe VB-Cable (le câble audio virtuel)</h3>
-      <p>VB-Cable est un petit pilote gratuit qui crée un « faux micro ». La soundboard y mélange ta voix et tes sons, et Discord écoute ce faux micro.</p>
-      <ol>
-        <li>Va sur le site officiel de VB-Audio et télécharge <b>VB-CABLE Driver Pack</b> (fichier .zip).</li>
-        <li>Fais un clic droit sur le .zip → <b>Extraire tout</b>.</li>
-        <li>Dans le dossier extrait, fais un clic droit sur <code>VBCABLE_Setup_x64.exe</code> → <b>Exécuter en tant qu'administrateur</b>.</li>
-        <li>Clique sur <b>Install Driver</b>, puis <b>redémarre ton PC</b>.</li>
-      </ol>
-      <div class="actions"><a class="btn" href="https://vb-audio.com/Cable/" target="_blank" rel="noopener noreferrer">Site officiel de VB-Cable ↗</a></div>
-      <div class="tip"><b>Pourquoi un site à part ?</b> VB-Cable appartient à VB-Audio. Il est gratuit (donationware) mais on n'a pas le droit de l'inclure dans notre installateur.</div>
-    </div></article>
-
-    <article class="step"><div>
-      <h3>Installe la Soundboard</h3>
-      <ol>
-        <li>Ouvre la <a href="https://apps.microsoft.com/detail/9N2PPNP5DKWH?hl=fr-FR&amp;gl=FR" target="_blank" rel="noopener noreferrer">page Soundboard du Microsoft Store</a>.</li>
-        <li>Clique sur <b>Télécharger</b> (ou <b>Obtenir</b>) : le Store l'installe tout seul.</li>
-        <li>C'est tout ! Aucun avertissement Windows, aucune case à cocher.</li>
-      </ol>
-      <div class="actions"><a class="btn primary" href="https://apps.microsoft.com/detail/9N2PPNP5DKWH?hl=fr-FR&amp;gl=FR" target="_blank" rel="noopener noreferrer">Ouvrir le Microsoft Store ↗</a></div>
-      <div class="ok"><b>Vérifiée par Microsoft.</b> La Soundboard a passé la certification du Microsoft Store : Windows la reconnaît, et les mises à jour arrivent automatiquement.</div>
-      <div class="tip"><b>Sans le Store ?</b> Tu peux aussi prendre le <a href="https://github.com/LukasMimouni/soundboard/releases/latest/download/Soundboard-Setup.exe" style="color:var(--cyan)">fichier d'installation (.exe)</a>. Avec ce fichier, Windows peut encore afficher « Windows a protégé votre PC » : clique sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</div>
-    </div></article>
-
-    <article class="step"><div>
-      <h3>Règle Discord</h3>
-      <p>Dans Discord : roue dentée ⚙ en bas à gauche → <b>Voix et vidéo</b>. Mets ces réglages :</p>
-      <div class="settings">
-        <div><span>Périphérique d'entrée</span><strong>CABLE Output (VB-Audio Virtual Cable)</strong></div>
-        <div><span>Suppression du bruit</span><strong>Aucune</strong></div>
-        <div><span>Annulation de l'écho</span><strong>Désactivée</strong></div>
-        <div><span>Contrôle auto du gain</span><strong>Désactivé</strong></div>
-      </div>
-      <div class="tip"><b>Important :</b> sans ces réglages, Discord prend les sons pour du bruit et les coupe. Tes amis entendraient ta voix mais pas les sons.</div>
-    </div></article>
-
-    <article class="step"><div>
-      <h3>Choisis ton micro et joue !</h3>
-      <ol>
-        <li>Ouvre la Soundboard (icône sur le Bureau ou menu Démarrer).</li>
-        <li>Clique sur la roue dentée ⚙ en haut à droite et choisis <b>ton vrai micro</b> dans « Ton micro ».</li>
-        <li>Clique sur un son : tes amis l'entendent. Le bouton <b>STOP</b> coupe tout.</li>
-        <li>Garde la fenêtre ouverte pendant l'appel : si tu la fermes, ta voix n'arrive plus dans Discord.</li>
-      </ol>
-    </div></article>
-  </div>
-</section>
-
-<section id="fonctions">
-  <span class="eyebrow">Fonctions</span>
-  <h2>Tout ce qu'il faut, <b>rien de compliqué</b></h2>
-  <p class="sub">Livrée avec 12 sons de départ. Ajoute ensuite tous tes MP3 et WAV préférés.</p>
-  <div class="feats">
-    <div class="feat"><div class="ic">🤖</div><h3>21 voix</h3><p>Grave, Écureuil, Robot, Hélium, Sous l'eau… en direct pendant que tu parles. Active « M'entendre » pour écouter le résultat.</p></div>
-    <div class="feat"><div class="ic">🔇</div><h3>Couper le micro</h3><p>Un bouton (ou un raccourci) pour couper ta voix sans couper les sons.</p></div>
-    <div class="feat"><div class="ic">⌨️</div><h3>Raccourcis clavier</h3><p>Clic droit sur un son → « Définir un raccourci ». Il marche même quand tu es en jeu.</p></div>
-    <div class="feat"><div class="ic">🔊</div><h3>Volume égalisé</h3><p>Les sons trop forts sont baissés et les trop faibles montés. Tu peux aussi régler chaque son à la main.</p></div>
-    <div class="feat"><div class="ic">🎧</div><h3>Tu entends aussi</h3><p>Les sons passent dans ton casque pour que tu saches ce que tes amis entendent. « Écouter » les teste sans les envoyer.</p></div>
-    <div class="feat"><div class="ic">➕</div><h3>Tes propres sons</h3><p>Bouton « Ajouter des sons » dans les réglages, ou glisse tes fichiers dans le dossier des sons.</p></div>
-    <div class="feat"><div class="ic">⭐</div><h3>Favoris & recherche</h3><p>Étoile tes sons préférés et retrouve n'importe quel son en tapant <kbd>/</kbd>.</p></div>
-    <div class="feat"><div class="ic">🎙️</div><h3>Ta voix passe toujours</h3><p>Ton micro est mélangé aux sons : tu peux parler pendant qu'un son joue.</p></div>
-  </div>
-</section>
-
-<section id="pro">
-  <span class="eyebrow gold">Gratuit ou Pro</span>
-  <h2>La Soundboard est gratuite. <b>La Pro va plus loin.</b></h2>
-  <p class="sub">La version gratuite n'a pas de limite de temps et pas de pub. La Pro enlève les limites et débloque 11 voix en plus.</p>
-  <div class="plans">
-    <div class="plan">
-      <h3>Gratuit</h3>
-      <div class="amount">0 €</div>
-      <ul>
-        <li>Jusqu'à 100 sons</li>
-        <li>10 voix : Grave, Écureuil, Robot, Géant, Hélium, Écho, Radio, Sous l'eau, Mégaphone…</li>
-        <li>Raccourcis clavier, favoris, recherche</li>
-        <li>Couper le micro</li>
-      </ul>
-      <a class="btn" href="https://apps.microsoft.com/detail/9N2PPNP5DKWH?hl=fr-FR&amp;gl=FR" target="_blank" rel="noopener noreferrer">Télécharger sur le Store</a>
-    </div>
-    <div class="plan pro">
-      <h3>Pro</h3>
-      <div class="amount">4,99 € <small>une fois, à vie</small></div>
-      <ul>
-        <li>Tout le gratuit</li>
-        <li><b>Sons illimités</b></li>
-        <li>+11 voix : Démon, Alien, Cyborg, 8-bit, Foule, Réacteur, Papy, Caverne, Cathédrale, Speaker stade, Fantôme</li>
-        <li>Tu soutiens le projet ♥</li>
-      </ul>
-      <a class="btn primary" href="https://mimouni24.gumroad.com/l/soundboard-pro" target="_blank" rel="noopener noreferrer">Acheter la version Pro</a>
-    </div>
-  </div>
-  <p class="meta">Achat dans le logiciel : bouton « ★ Passer Pro », puis colle la clé reçue par e-mail.</p>
-  <aside class="donate" aria-labelledby="donate-title">
-    <div class="donate-heart" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.1 5.4 3 1.8-1.9 3.3-3 5.4-3 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>
-    </div>
-    <div class="donate-text">
-      <span class="eyebrow">Soutenir le projet</span>
-      <h3 id="donate-title">La Soundboard te fait <b>marrer</b> ?</h3>
-      <p>Offre-moi un café ☕ Chaque don, même petit, m'aide à ajouter de nouveaux sons, de nouvelles voix et des mises à jour.</p>
-      <ul class="donate-pills">
-        <li>Le montant que tu veux</li>
-        <li>Sans créer de compte</li>
-        <li>PayPal ou carte bancaire</li>
-      </ul>
-    </div>
-    <a class="btn donate-btn" href="https://ko-fi.com/lukasmimouni" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-1.6h1.5a.9.9 0 0 0 0-1.8H17V9zM3 20h15v1.5H3z"/></svg>
-      Faire un don sur Ko-fi
-    </a>
-  </aside>
-</section>
-
-<section id="faq">
-  <span class="eyebrow">Questions fréquentes</span>
-  <h2>Un souci ? <b>Regarde ici</b></h2>
-  <details><summary>Mes amis entendent ma voix mais pas les sons</summary><p>Vérifie l'étape 3 : dans Discord, la suppression du bruit doit être sur « Aucune » et l'annulation de l'écho désactivée. Sinon Discord coupe les sons.</p></details>
-  <details><summary>Mes amis ne m'entendent plus du tout</summary><p>Ouvre la Soundboard : elle doit rester ouverte pendant l'appel. Puis, dans ses réglages ⚙, vérifie que « Ton micro » est bien ton vrai micro (pas « CABLE Output »).</p></details>
-  <details><summary>La Soundboard dit « VB-Cable n'est pas installé »</summary><p>Refais l'étape 1, sans oublier de lancer l'installateur en administrateur et de redémarrer le PC. Clique ensuite sur « C'est installé, revérifier » dans la Soundboard.</p></details>
-  <details><summary>Comment ajouter mes propres sons ?</summary><p>Réglages ⚙ → « Ajouter des sons », puis choisis des fichiers MP3, WAV, OGG ou FLAC. Tu peux aussi ouvrir le dossier des sons (bouton « Ouvrir le dossier ») et y copier tes fichiers.</p></details>
-  <details><summary>Ça marche sur Mac, sur téléphone ou dans le navigateur ?</summary><p>Non, seulement sur Windows 10 et 11 (64 bits). Un navigateur n'a pas le droit de créer un faux micro.</p></details>
-  <details><summary>Comment désinstaller ?</summary><p>Paramètres Windows → Applications → Soundboard → Désinstaller. Tes sons et réglages restent dans <code>%APPDATA%\Soundboard</code> : supprime ce dossier si tu veux tout effacer. Tu peux aussi désinstaller VB-Cable avec son installateur (bouton « Remove Driver »).</p></details>
-  <details><summary>Windows affiche « Windows a protégé votre PC », c'est grave ?</summary><p>Non. Ce message n'apparaît qu'avec le fichier .exe téléchargé hors du Store. Le plus simple : installe la Soundboard depuis le <a href="https://apps.microsoft.com/detail/9N2PPNP5DKWH?hl=fr-FR&amp;gl=FR" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">Microsoft Store</a>, où elle a été vérifiée par Microsoft : plus aucun message. Si tu gardes le .exe, clique sur « Informations complémentaires », puis « Exécuter quand même ».</p></details>
-  <details><summary>Comment être sûr que le fichier .exe n'a pas été modifié ?</summary><p>Chaque version a une « empreinte » unique (SHA-256), affichée ici : <code class="sha">AB77CEDC9B35797C2A37298DF28A95F79F15F8C6EB5986F5CD824B13231559FE</code>. Après le téléchargement, ouvre PowerShell et tape <code>Get-FileHash $HOME\Downloads\Soundboard-Setup.exe</code>. Le résultat doit être exactement le même. S'il est différent, ne lance pas le fichier.</p></details>
-  <details><summary>C'est vraiment gratuit ? Ça collecte des données ?</summary><p>Oui, c'est gratuit. Le logiciel ne crée pas de compte et n'envoie aucune donnée : tout reste sur ton PC. Il se connecte seulement à Google Fonts pour afficher les polices.</p></details>
-  <p class="ok" style="text-align:center">💬 Toujours bloqué, une idée de son, envie de jouer avec d'autres ? <a href="https://discord.gg/rCCaqtdTTF" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)"><b style="color:inherit">Rejoins le Discord Lukas Lab</b></a></p>
-</section>
-
-<footer>
-  <p>Soundboard 1.2.2 ·Les 12 sons de départ sont des créations originales, libres d'utilisation.</p>
-  <p>VB-Cable est un logiciel de VB-Audio Software, sans lien avec ce projet. Discord est une marque de Discord Inc., sans lien avec ce projet.</p>
-  <p>N'ajoute que des sons que tu as le droit d'utiliser.</p>
-  <p><a href="https://discord.gg/rCCaqtdTTF" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">Discord</a> · <a href="https://www.youtube.com/@flytz5289" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">YouTube</a> · <a href="https://www.instagram.com/lukasmimouni/" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">Instagram</a> · <a href="https://www.tiktok.com/@lukasmimouni" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">TikTok</a> · <a href="https://ko-fi.com/lukasmimouni" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">Ko-fi</a></p>
-</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></symbol>
+  <symbol id="i-dc" viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1A20 20 0 0 0 6.2 21l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a20 20 0 0 0 6.1-2.9c.5-5.2-.8-9.7-3.6-13.7zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></symbol>
+</svg>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="progress" id="prog"></div>
+<div class="spot" id="spot"></div>
+<nav><a class="lg" href="#"><i></i>SOUNDBOARD</a>
+  <div class="lk"><a href="#fonctions">Fonctions</a><a href="#install">Installation</a><a href="#prix">Prix</a><a href="#reseaux">Réseaux</a></div>
+  <div class="so"><a href="https://www.tiktok.com/@lukasmimouni" style="--c:#fe2c55" aria-label="TikTok"><svg class="ico"><use href="#i-tt"/></svg></a><a href="https://www.youtube.com/@flytz5289" style="--c:#ff0033" aria-label="YouTube"><svg class="ico"><use href="#i-yt"/></svg></a><a href="https://www.instagram.com/lukasmimouni/" style="--c:#d62976" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a><a href="https://discord.gg/rCCaqtdTTF" style="--c:#5865f2" aria-label="Discord"><svg class="ico"><use href="#i-dc"/></svg></a></div>
+  <a class="btn p" href="https://apps.microsoft.com/detail/9N2PPNP5DKWH?hl=fr-FR&amp;gl=FR">Télécharger</a></nav>
+<div class="dock">
+  <a href="https://www.tiktok.com/@lukasmimouni" style="--c:#fe2c55"><svg class="ico"><use href="#i-tt"/></svg><span>TikTok · @lukasmimouni</span></a>
+  <a href="https://www.youtube.com/@flytz5289" style="--c:#ff0033"><svg class="ico"><use href="#i-yt"/></svg><span>YouTube</span></a>
+  <a href="https://www.instagram.com/lukasmimouni/" style="--c:#d62976"><svg class="ico"><use href="#i-ig"/></svg><span>Instagram · @lukasmimouni</span></a>
+  <a href="https://discord.gg/rCCaqtdTTF" style="--c:#5865f2"><svg class="ico"><use href="#i-dc"/></svg><span>Discord · Lukas Lab</span></a>
 </div>
 
-<script src="app.js" defer></script>
-</body>
-</html>
+<header class="hero">
+  <div class="beam"></div>
+  <span class="fly" style="left:4%;top:38%">🔊</span><span class="fly" style="right:4%;top:36%;animation-delay:-3s">😂</span>
+  <span class="fly" style="left:12%;top:62%;animation-delay:-5s">🐿️</span><span class="fly" style="right:7%;top:58%;animation-delay:-1.5s">🎮</span>
+  <span class="fly" style="left:22%;top:9%;animation-delay:-7s;font-size:32px">✨</span>
+  <div class="wrap" style="position:relative;z-index:2">
+    <p class="mono" style="text-align:center;opacity:0;animation:fade .6s .1s forwards">Gratuit · Windows · Discord</p>
+    <h1 class="d" id="h1">Balance tes sons <span class="g">en&nbsp;vocal.</span></h1>
+    <p class="lead">Tes propres sons, un changeur de voix et des raccourcis en pleine partie. Sans bot, sans Nitro.</p>
+    <div class="cta"><a class="btn p" href="https://apps.microsoft.com/detail/9N2PPNP5DKWH?hl=fr-FR&amp;gl=FR">⬇ Microsoft Store</a><a class="btn o" href="https://www.youtube.com/watch?v=j8-EEI2Jf5s">▶ Voir la démo</a></div>
+    <div class="trust"><span><b>✓</b> 100 % gratuit</span><span><b>✓</b> Installé en 1 clic</span><span><b>✓</b> Aucun compte</span></div>
+    <div class="heroso">
+      <a href="https://www.tiktok.com/@lukasmimouni" style="--c:#fe2c55"><svg class="ico"><use href="#i-tt"/></svg>TikTok</a>
+      <a href="https://www.youtube.com/@flytz5289" style="--c:#ff0033"><svg class="ico"><use href="#i-yt"/></svg>YouTube</a>
+      <a href="https://www.instagram.com/lukasmimouni/" style="--c:#d62976"><svg class="ico"><use href="#i-ig"/></svg>Instagram</a>
+      <a href="https://discord.gg/rCCaqtdTTF" style="--c:#5865f2"><svg class="ico"><use href="#i-dc"/></svg>Discord</a>
+    </div>
+    <div class="stage3d"><div class="app" id="app">
+      <div class="bar"><i></i>SOUNDBOARD<span class="vol" id="vol"></span><span class="st" id="stop">■ STOP</span></div>
+      <div class="pads" id="pads"></div>
+    </div><p class="hint">👆 <b>Essaie</b> : clique sur un son, ou tape <b>1 à 8</b> au clavier</p></div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="tr" id="marq"></div></div>
+
+<section id="fonctions"><div class="wrap">
+  <p class="mono rv">Ce que tu peux faire</p>
+  <h2 class="d h2 rv">Fais rire tout le vocal.<br><span class="g">En un clic.</span></h2>
+  <div class="feat">
+    <div class="fc rv"><div class="demo"><div class="wv" id="wv"></div><div class="vb" id="vb"><span>Normal</span><span class="on">Écureuil</span><span>Robot</span><span>Grave</span></div></div>
+      <h3>Changeur de voix</h3><p>Écureuil, robot, voix grave… en direct pendant que tu parles.</p></div>
+    <div class="fc rv" style="transition-delay:.1s"><div class="demo"><div class="key">F3</div></div>
+      <h3>Raccourcis en jeu</h3><p>Une touche par son. Tu le balances sans quitter ta partie.</p></div>
+    <div class="fc rv" style="transition-delay:.2s"><div class="demo"><div class="avs"><div class="av" style="background:#c74d8a">T</div><div class="av" style="background:#2a9bb0">M</div><div class="av" style="background:#d3912c">I</div></div></div>
+      <h3>Tes propres sons</h3><p>Glisse n'importe quel MP3. Tout le salon l'entend, comme si tu parlais.</p></div>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <p class="mono rv">Installation</p>
+  <h2 class="d h2 rv">Prêt en <span class="g">3 étapes.</span></h2>
+  <div class="steps">
+    <div class="step rv"><b>01</b><h3>Installe VB-Cable</h3><p>Un petit pilote gratuit qui crée un « faux micro ». <a href="https://vb-audio.com/Cable/" style="color:var(--cy)">Site officiel ↗</a></p></div>
+    <div class="step rv" style="transition-delay:.1s"><b>02</b><h3>Installe la Soundboard</h3><p>Sur le Microsoft Store : un clic, pas de message « virus » de Windows.</p></div>
+    <div class="step rv" style="transition-delay:.2s"><b>03</b><h3>Choisis le micro et balance</h3><p>Dans Discord, prends <b>CABLE Output</b> comme micro. Clique sur un son : tout le salon l'entend.</p></div>
+  </div>
+</div></section>
+
+<section id="prix"><div class="wrap">
+  <p class="mono rv">Prix</p>
+  <h2 class="d h2 rv">Gratuite. <span class="g">Pour de vrai.</span></h2>
+  <div class="price">
+    <div class="pc rv"><p class="tg">GRATUIT</p><p class="amt">0 €</p><p style="color:var(--mut)">Tout l'essentiel, sans limite de temps.</p>
+      <ul><li>Jusqu'à 100 sons</li><li>10 voix : Écureuil, Robot, Grave, Hélium…</li><li>Raccourcis clavier, favoris, recherche</li><li>Sans bot, sans Nitro, sans pub</li></ul>
+      <a class="btn o" href="https://apps.microsoft.com/detail/9N2PPNP5DKWH?hl=fr-FR&amp;gl=FR">Télécharger</a></div>
+    <div class="pc pro rv" style="transition-delay:.1s"><span class="badge">SOUTIENS LE PROJET</span><p class="tg">PRO</p><p class="amt">4,99 € <small>une fois, à vie</small></p><p style="color:var(--mut)">Pour aller plus loin et soutenir un dev indé.</p>
+      <ul><li>Tout le gratuit</li><li><b>Sons illimités</b></li><li>+11 voix : Démon, Alien, Cyborg, 8-bit, Fantôme…</li></ul>
+      <a class="btn p" href="https://mimouni24.gumroad.com/l/soundboard-pro">Passer Pro</a></div>
+  </div>
+</div></section>
+
+<section id="reseaux"><div class="wrap">
+  <p class="mono rv">Suis le projet</p>
+  <h2 class="d h2 rv">Viens voir <span class="g">les coulisses.</span></h2>
+  <div class="socs">
+    <a class="sc rv" href="https://www.tiktok.com/@lukasmimouni" style="--c:#fe2c55"><span class="big"><svg class="ico"><use href="#i-tt"/></svg></span>
+      <h3>TikTok</h3><span class="hd">@lukasmimouni</span><p>Les sons qui font rire tout le vocal, les astuces et les nouveautés.</p><span class="go">S'abonner <i>→</i></span></a>
+    <a class="sc rv" href="https://www.youtube.com/@flytz5289" style="--c:#ff0033;transition-delay:.08s"><span class="big"><svg class="ico"><use href="#i-yt"/></svg></span>
+      <h3>YouTube</h3><span class="hd">Shorts + tutos</span><p>Le tuto complet pour tout installer, et les Shorts de la Soundboard.</p><span class="go">S'abonner <i>→</i></span></a>
+    <a class="sc rv" href="https://www.instagram.com/lukasmimouni/" style="--c:#d62976;transition-delay:.16s"><span class="big"><svg class="ico"><use href="#i-ig"/></svg></span>
+      <h3>Instagram</h3><span class="hd">@lukasmimouni</span><p>Les Reels, et les coulisses du développement.</p><span class="go">Suivre <i>→</i></span></a>
+    <a class="sc rv" href="https://discord.gg/rCCaqtdTTF" style="--c:#5865f2;transition-delay:.24s"><span class="big"><svg class="ico"><use href="#i-dc"/></svg></span>
+      <h3>Discord</h3><span class="hd">Lukas Lab</span><p>Propose des sons, signale un bug, parle direct avec le dev.</p><span class="go">Rejoindre <i>→</i></span></a>
+  </div>
+  <div class="dc rv"><svg class="ico"><use href="#i-dc"/></svg>
+    <div><span class="on"><b></b>SERVEUR OUVERT</span><h3>Rejoins le Discord « Lukas Lab »</h3><p>Demande tes sons, donne tes idées : les prochaines fonctions se décident là-bas.</p></div>
+    <a class="btn" href="https://discord.gg/rCCaqtdTTF">Rejoindre le serveur →</a></div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2 class="d h2 rv">Ton vocal ne sera<br><span class="g">plus jamais calme.</span></h2>
+  <div class="cta rv" style="animation:none;opacity:1"><a class="btn p" href="https://apps.microsoft.com/detail/9N2PPNP5DKWH?hl=fr-FR&amp;gl=FR">⬇ Télécharger gratuitement</a><a class="btn o" href="https://discord.gg/rCCaqtdTTF">Rejoindre le Discord</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Soundboard · Lukas Mimouni · <a href="confidentialite.html" style="color:inherit">Confidentialité</a> · <a href="https://github.com/LukasMimouni/soundboard/releases/latest/download/Soundboard-Setup.exe" style="color:inherit">Version .exe (sans Store)</a></span>
+  <span class="fs"><a href="https://www.tiktok.com/@lukasmimouni" style="--c:#fe2c55" aria-label="TikTok"><svg class="ico"><use href="#i-tt"/></svg></a><a href="https://www.youtube.com/@flytz5289" style="--c:#ff0033" aria-label="YouTube"><svg class="ico"><use href="#i-yt"/></svg></a><a href="https://www.instagram.com/lukasmimouni/" style="--c:#d62976" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a><a href="https://discord.gg/rCCaqtdTTF" style="--c:#5865f2" aria-label="Discord"><svg class="ico"><use href="#i-dc"/></svg></a></span></div></footer>
+
+<script>
+// titre mot par mot
+const h1=document.getElementById("h1");let wi=0;
+[...h1.childNodes].forEach(n=>{const words=(n.textContent||"").trim().split(/[ \n\t]+/).filter(Boolean);const cls=n.nodeType===1?n.className:"";
+  const frag=document.createDocumentFragment();words.forEach(w=>{const s=document.createElement("span");s.className="w "+cls;s.textContent=w;s.style.animationDelay=(.25+wi++*.11)+"s";frag.append(s," ")});n.replaceWith(frag)});
+
+// sons synthétisés (aucun fichier, rien à télécharger)
+let AC,master;const ac=()=>{if(!AC){AC=new AudioContext();master=AC.createGain();master.gain.value=.85;master.connect(AC.destination)}return AC};
+function tone(f,t,d,type="sine",v=.3,f2){const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t);
+  if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+t+d);g.gain.setValueAtTime(0,a.currentTime+t);g.gain.linearRampToValueAtTime(v,a.currentTime+t+.008);
+  g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+d);o.connect(g).connect(master);o.start(a.currentTime+t);o.stop(a.currentTime+t+d+.05)}
+function noise(t,d,v=.3,hp=800){const a=ac(),b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/c.length,2);
+  const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.type="highpass";f.frequency.value=hp;g.gain.value=v;s.buffer=b;s.connect(f).connect(g).connect(master);s.start(a.currentTime+t)}
+const SND={
+  ding:()=>{tone(1318,0,1.2,"sine",.25);tone(2637,0,.6,"sine",.08)},
+  tada:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,i*.09,.9,"triangle",.18))},
+  drum:()=>{tone(180,0,.25,"sine",.4,60);tone(220,.18,.25,"sine",.35,70);noise(.42,.7,.25,4000)},
+  laser:()=>{tone(1800,0,.35,"sawtooth",.12,120)},
+  boing:()=>{tone(180,0,.6,"sine",.35,520);tone(360,0,.4,"triangle",.08,900)},
+  sad:()=>{[392,370,349,330].forEach((f,i)=>tone(f,i*.32,.36,"sawtooth",.08,i==3?250:f))},
+  buzz:()=>{tone(110,0,.7,"square",.12);tone(116,0,.7,"square",.1)},
+  coin:()=>{tone(988,0,.08,"square",.1);tone(1319,.08,.4,"square",.1)}};
+const PADS=[["Ding","🔔","#3be6f5","ding",1.2],["Ba dum tss","🥁","#ff4f9e","drum",1.1],["Victoire","🏆","#f3b94c","tada",1.0],["Laser","⚡","#3be6f5","laser",.4],
+  ["Boing","🌀","#3ddc84","boing",.6],["Trombone","🎺","#9b6bff","sad",1.4],["Buzzer","❌","#ff5f6d","buzz",.7],["Pièce","🪙","#f3b94c","coin",.5]];
+const padsEl=document.getElementById("pads");let level=0;
+const els=PADS.map(([n,e,c,k,d],i)=>{const p=document.createElement("div");p.className="pad";p.style.setProperty("--c",c);
+  p.innerHTML=`<kbd>${i+1}</kbd><em>${e}</em>${n}<div class="pg"></div>`;p.onclick=()=>play(i);padsEl.append(p);return p});
+function play(i){const [, , ,k,d]=PADS[i],p=els[i];if(ac().state==="suspended")AC.resume();SND[k]();level=1;
+  p.classList.add("on");const pg=p.querySelector(".pg");pg.style.transition="none";pg.style.width="0";requestAnimationFrame(()=>{pg.style.transition=`width ${d}s linear`;pg.style.width="100%"});
+  clearTimeout(p._t);p._t=setTimeout(()=>{p.classList.remove("on");pg.style.transition="none";pg.style.width="0"},d*1000)}
+addEventListener("keydown",e=>{const n=+e.key;if(n>=1&&n<=8)play(n-1)});
+document.getElementById("stop").onclick=()=>{if(AC){master.disconnect();master=AC.createGain();master.gain.value=.85;master.connect(AC.destination)}els.forEach(p=>p.classList.remove("on"))};
+// vu-mètre
+const vol=document.getElementById("vol"),vb=[...Array(6)].map(()=>vol.appendChild(document.createElement("b")));
+// démo auto tant que personne n'a cliqué
+let touched=false;addEventListener("pointerdown",()=>touched=true,{once:true});
+let demoI=0;setInterval(()=>{if(touched)return;const p=els[demoI++%els.length];p.classList.add("on");setTimeout(()=>p.classList.remove("on"),600)},1400);
+// onde du changeur de voix
+const wv=document.getElementById("wv"),wb=[...Array(22)].map(()=>wv.appendChild(document.createElement("b")));
+const vbs=[...document.querySelectorAll("#vb span")];let vbi=1;setInterval(()=>{vbs.forEach(s=>s.classList.remove("on"));vbi=(vbi+1)%4;vbs[vbi].classList.add("on")},2200);
+// 3D qui suit la souris + projecteur
+const app=document.getElementById("app"),spot=document.getElementById("spot");let mx=.5,my=.3;
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight;spot.style.left=e.clientX+"px";spot.style.top=e.clientY+"px"});
+document.querySelectorAll(".fc").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")}));
+function loop(t){const sc=Math.min(1,scrollY/600);
+  app.style.transform=`rotateX(${18-18*sc+(my-.5)*-8}deg) rotateY(${-10+10*sc+(mx-.5)*14}deg) translateY(${-40*sc}px)`;
+  level*=.94;vb.forEach((b,i)=>b.style.height=Math.max(15,Math.min(100,(level*(.5+.5*Math.sin(t/60+i*1.7))+.08)*100))+"%");
+  const amp=[.35,.9,.6,.5][vbi];wb.forEach((b,i)=>b.style.height=Math.max(8,(Math.abs(Math.sin(t/(vbi==1?90:vbi==3?260:160)+i*.7))*amp*Math.sin(Math.PI*(i+.5)/22))*100)+"%");
+  requestAnimationFrame(loop)}requestAnimationFrame(loop);
+// apparitions au défilement
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.18});
+// titres de section : mot par mot (le dégradé reste sur chaque mot coloré)
+document.querySelectorAll(".h2").forEach(h=>{let i=0;const walk=(node,grad)=>[...node.childNodes].forEach(n=>{
+  if(n.nodeType===3){const frag=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){frag.append(w);return}
+    const s=document.createElement("span");s.className="ww"+(grad?" g":"");s.textContent=w;s.style.transitionDelay=(.15+i++*.07)+"s";frag.append(s)});n.replaceWith(frag)}
+  else if(n.nodeName==="SPAN"&&n.classList.contains("g")){walk(n,true);n.replaceWith(...n.childNodes)}});walk(h,false)});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+// bandeau qui défile
+const mq=document.getElementById("marq"),MQ=["🔔 Ding","🐿️ Voix écureuil","🥁 Ba dum tss","🤖 Robot","🏆 Victoire","😈 Démon","⚡ Laser","🎺 Trombone","👽 Alien","🌀 Boing"];
+function fillMarq(){mq.innerHTML=MQ.map(x=>`<span>${x}</span>`).join("");const one=mq.scrollWidth+46,k=Math.max(1,Math.ceil(innerWidth*1.15/one));let A=[];for(let i=0;i<k;i++)A=A.concat(MQ);mq.innerHTML=[...A,...A].map(x=>`<span>${x}</span>`).join("");mq.style.animationDuration=(26*k)+"s"}
+fillMarq();let mqW=innerWidth;addEventListener("resize",()=>{if(innerWidth>mqW+50){mqW=innerWidth;fillMarq()}});
+// barre de lecture en haut
+const prog=document.getElementById("prog");addEventListener("scroll",()=>{prog.style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+"%"},{passive:true});
+// emojis qui jaillissent quand on clique un son
+const EMO=["😂","🔊","💥","🤣","✨","🔥"];
+function pops(x,y){for(let k=0;k<5;k++){const e=document.createElement("span");e.className="pop";e.textContent=EMO[(Math.random()*EMO.length)|0];
+  e.style.left=x+"px";e.style.top=y+"px";e.style.setProperty("--dx",(Math.random()*160-80)+"px");e.style.setProperty("--r",(Math.random()*80-40)+"deg");
+  e.style.animationDelay=k*.04+"s";document.body.append(e);setTimeout(()=>e.remove(),1300)}}
+els.forEach(p=>p.addEventListener("click",()=>{const r=p.getBoundingClientRect();pops(r.left+r.width/2,r.top+r.height/2)}));
+addEventListener("keydown",e=>{const n=+e.key;if(n>=1&&n<=8){const r=els[n-1].getBoundingClientRect();pops(r.left+r.width/2,r.top+r.height/2)}});
+// cartes fonctions qui s'inclinent sous la souris
+document.querySelectorAll(".fc").forEach(c=>{c.addEventListener("pointermove",e=>{if(!c.classList.contains("in"))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.style.transform=`perspective(900px) rotateX(${-y*10}deg) rotateY(${x*12}deg) translateY(-6px)`});c.addEventListener("pointerleave",()=>c.style.transform="")});
+// boutons « aimantés »
+document.querySelectorAll(".btn").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+  b.addEventListener("pointerleave",()=>b.style.transform="")});
+</script>
+</body></html>
