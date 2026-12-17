@@ -81,7 +81,13 @@ nav .btn{height:40px;padding:0 18px;font-size:14px;border-radius:999px}
 .trust b{color:var(--gr)}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 /* app 3D */
-.stage3d{perspective:1600px;margin-top:70px;opacity:0;animation:fade 1.2s 1.2s forwards}
+.stage3d{perspective:1600px;margin-top:70px;opacity:0;animation:fade 1.2s 1.2s forwards;position:relative}
+.phone{position:absolute;right:calc(50% - 610px);bottom:6px;z-index:4;width:200px;aspect-ratio:9/16;padding:7px;border:0;border-radius:34px;background:#0d1220;cursor:pointer;transform:rotate(4deg);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 80px -20px rgba(155,107,255,.7),0 18px 40px rgba(0,0,0,.55);transition:transform .2s ease-out}
+.phone:hover{transform:rotate(2deg) translateY(-4px)}.phone:active{transform:rotate(2deg) scale(.97)}
+.phone:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.phone video{display:block;width:100%;height:100%;object-fit:cover;border-radius:27px;background:#000;outline:1px solid rgba(255,255,255,.08);outline-offset:-1px}
+.phone span{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;font:700 13px "Chakra Petch";color:#06080e;background:#fff;border-radius:999px;padding:6px 12px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+@media(max-width:1260px){.phone{position:relative;right:auto;bottom:auto;display:block;margin:34px auto 0;transform:none;width:min(220px,58vw)}.phone:hover{transform:translateY(-3px)}}
 .app{width:min(880px,92vw);margin:0 auto;border-radius:26px;padding:22px;position:relative;transform-style:preserve-3d;
   background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);
   box-shadow:0 80px 160px -60px rgba(155,107,255,.55),0 0 0 1px rgba(0,0,0,.4) inset;
@@ -271,7 +277,8 @@ html.lite *{backdrop-filter:none!important}html.lite nav{background:rgba(10,14,2
     <div class="stage3d"><div class="app" id="app">
       <div class="bar"><i></i>SOUNDBOARD<span class="vol" id="vol"></span><span class="st" id="stop">■ STOP</span></div>
       <div class="pads" id="pads"></div>
-    </div><p class="hint">👆 <b>Essaie</b> : clique sur un son, ou tape <b>1 à 8</b> au clavier</p></div>
+    </div><p class="hint">👆 <b>Essaie</b> : clique sur un son, ou tape <b>1 à 8</b> au clavier</p>
+      <button class="phone" type="button" id="phone" aria-label="Voir la démo en grand, avec le son"><video id="phoneVid" src="demo.mp4" poster="demo.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span>🔊 Voir avec le son</span></button></div>
   </div>
 </header>
 
@@ -348,13 +355,17 @@ html.lite *{backdrop-filter:none!important}html.lite nav{background:rgba(10,14,2
 <script>
 // démo vidéo dans une fenêtre (sinon le lien YouTube reste)
 (()=>{const d=document.getElementById("demo"),v=document.getElementById("demoVid"),b=document.getElementById("demoBtn");
-  if(!d||!d.showModal)return;
-  b.addEventListener("click",e=>{e.preventDefault();d.showModal();requestAnimationFrame(()=>d.classList.add("on"));v.currentTime=0;v.play().catch(()=>{})});
+  const ph=document.getElementById("phone"),pv=document.getElementById("phoneVid");
+  // la petite vidéo tourne en boucle sans le son (sauf si l'utilisateur préfère moins d'animations)
+  if(pv&&!matchMedia("(prefers-reduced-motion: reduce)").matches)pv.play().catch(()=>{});
+  if(!d||!d.showModal){if(ph)ph.addEventListener("click",()=>location.href=b.href);return}
+  const open=e=>{e&&e.preventDefault();pv&&pv.pause();d.showModal();requestAnimationFrame(()=>d.classList.add("on"));v.currentTime=0;v.play().catch(()=>{})};
+  b.addEventListener("click",open);if(ph)ph.addEventListener("click",open);
   const shut=()=>{d.classList.remove("on");v.pause();setTimeout(()=>d.open&&d.close(),180)};
   document.getElementById("demoX").addEventListener("click",shut);
   d.addEventListener("click",e=>{if(e.target===d)shut()});
   d.addEventListener("cancel",e=>{e.preventDefault();shut()});
-  d.addEventListener("close",()=>{d.classList.remove("on");v.pause();b.focus()});
+  d.addEventListener("close",()=>{d.classList.remove("on");v.pause();b.focus();if(pv&&!matchMedia("(prefers-reduced-motion: reduce)").matches)pv.play().catch(()=>{})});
 })();
 // titre mot par mot
 const h1=document.getElementById("h1");let wi=0;
