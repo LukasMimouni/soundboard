@@ -57,6 +57,15 @@ nav .lk{display:flex;gap:22px;color:var(--mut);font-size:15px}nav .lk a:hover{co
 .btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
 @keyframes shine{60%,100%{transform:translateX(120%)}}
 .btn.o{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03)}
+.btn:active{transform:scale(.97)}
+dialog.demo{position:fixed;inset:0;margin:auto;padding:0;border:0;background:#000;border-radius:24px;width:auto;height:min(86vh,760px);aspect-ratio:9/16;max-width:94vw;overflow:visible;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 120px -20px rgba(155,107,255,.55),0 20px 60px rgba(0,0,0,.6);opacity:0;transform:scale(.96);transition:opacity .22s ease-out,transform .22s cubic-bezier(.2,.9,.3,1)}
+dialog.demo[open].on{opacity:1;transform:none}
+dialog.demo::backdrop{background:rgba(5,8,16,.78);backdrop-filter:blur(6px)}
+dialog.demo video{display:block;width:100%;height:100%;border-radius:24px;object-fit:cover;background:#000}
+dialog.demo .x{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#06080e;font:700 18px/1 system-ui;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform .15s}
+dialog.demo .x:active{transform:scale(.92)}
+dialog.demo .x:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:560px){dialog.demo{height:auto;width:92vw}dialog.demo .x{top:8px;right:8px}}
 nav .btn{height:40px;padding:0 18px;font-size:14px;border-radius:999px}
 /* hero */
 .hero{position:relative;min-height:100vh;display:grid;place-items:center;padding:140px 0 80px;overflow:hidden}
@@ -233,11 +242,11 @@ html.lite *{backdrop-filter:none!important}html.lite nav{background:rgba(10,14,2
 <div class="spot" id="spot"></div>
 <nav><a class="lg" href="#"><i></i>SOUNDBOARD</a>
   <div class="lk"><a href="#fonctions">Fonctions</a><a href="#install">Installation</a><a href="#prix">Prix</a><a href="#reseaux">Réseaux</a></div>
-  <div class="so"><a href="https://www.tiktok.com/@lukasmimouni" style="--c:#fe2c55" aria-label="TikTok"><svg class="ico"><use href="#i-tt"/></svg></a><a href="https://www.youtube.com/@flytz5289" style="--c:#ff0033" aria-label="YouTube"><svg class="ico"><use href="#i-yt"/></svg></a><a href="https://www.instagram.com/lukasmimouni/" style="--c:#d62976" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a><a href="https://discord.gg/rCCaqtdTTF" style="--c:#5865f2" aria-label="Discord"><svg class="ico"><use href="#i-dc"/></svg></a></div>
+  <div class="so"><a href="https://www.tiktok.com/@lukasmimouni" style="--c:#fe2c55" aria-label="TikTok"><svg class="ico"><use href="#i-tt"/></svg></a><a href="https://www.youtube.com/@lukasmimouni" style="--c:#ff0033" aria-label="YouTube"><svg class="ico"><use href="#i-yt"/></svg></a><a href="https://www.instagram.com/lukasmimouni/" style="--c:#d62976" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a><a href="https://discord.gg/rCCaqtdTTF" style="--c:#5865f2" aria-label="Discord"><svg class="ico"><use href="#i-dc"/></svg></a></div>
   <a class="btn p" href="https://apps.microsoft.com/detail/9N2PPNP5DKWH?hl=fr-FR&amp;gl=FR">Télécharger</a></nav>
 <div class="dock">
   <a href="https://www.tiktok.com/@lukasmimouni" style="--c:#fe2c55"><svg class="ico"><use href="#i-tt"/></svg><span>TikTok · @lukasmimouni</span></a>
-  <a href="https://www.youtube.com/@flytz5289" style="--c:#ff0033"><svg class="ico"><use href="#i-yt"/></svg><span>YouTube</span></a>
+  <a href="https://www.youtube.com/@lukasmimouni" style="--c:#ff0033"><svg class="ico"><use href="#i-yt"/></svg><span>YouTube</span></a>
   <a href="https://www.instagram.com/lukasmimouni/" style="--c:#d62976"><svg class="ico"><use href="#i-ig"/></svg><span>Instagram · @lukasmimouni</span></a>
   <a href="https://discord.gg/rCCaqtdTTF" style="--c:#5865f2"><svg class="ico"><use href="#i-dc"/></svg><span>Discord · Lukas Lab</span></a>
 </div>
@@ -251,11 +260,11 @@ html.lite *{backdrop-filter:none!important}html.lite nav{background:rgba(10,14,2
     <p class="mono" style="text-align:center;opacity:0;animation:fade .6s .1s forwards">Gratuit · Windows · Discord</p>
     <h1 class="d" id="h1">Balance tes sons <span class="g">en&nbsp;vocal.</span></h1>
     <p class="lead">Tes propres sons, un changeur de voix et des raccourcis en pleine partie. Sans bot, sans Nitro.</p>
-    <div class="cta"><a class="btn p" href="https://apps.microsoft.com/detail/9N2PPNP5DKWH?hl=fr-FR&amp;gl=FR">⬇ Microsoft Store</a><a class="btn o" href="https://www.youtube.com/watch?v=j8-EEI2Jf5s">▶ Voir la démo</a></div>
+    <div class="cta"><a class="btn p" href="https://apps.microsoft.com/detail/9N2PPNP5DKWH?hl=fr-FR&amp;gl=FR">⬇ Microsoft Store</a><a class="btn o" id="demoBtn" href="https://www.youtube.com/watch?v=j8-EEI2Jf5s" aria-haspopup="dialog">▶ Voir la démo</a></div>
     <div class="trust"><span><b>✓</b> 100 % gratuit</span><span><b>✓</b> Installé en 1 clic</span><span><b>✓</b> Aucun compte</span></div>
     <div class="heroso">
       <a href="https://www.tiktok.com/@lukasmimouni" style="--c:#fe2c55"><svg class="ico"><use href="#i-tt"/></svg>TikTok</a>
-      <a href="https://www.youtube.com/@flytz5289" style="--c:#ff0033"><svg class="ico"><use href="#i-yt"/></svg>YouTube</a>
+      <a href="https://www.youtube.com/@lukasmimouni" style="--c:#ff0033"><svg class="ico"><use href="#i-yt"/></svg>YouTube</a>
       <a href="https://www.instagram.com/lukasmimouni/" style="--c:#d62976"><svg class="ico"><use href="#i-ig"/></svg>Instagram</a>
       <a href="https://discord.gg/rCCaqtdTTF" style="--c:#5865f2"><svg class="ico"><use href="#i-dc"/></svg>Discord</a>
     </div>
@@ -265,6 +274,11 @@ html.lite *{backdrop-filter:none!important}html.lite nav{background:rgba(10,14,2
     </div><p class="hint">👆 <b>Essaie</b> : clique sur un son, ou tape <b>1 à 8</b> au clavier</p></div>
   </div>
 </header>
+
+<dialog class="demo" id="demo" aria-label="Démo : la Soundboard en 3 étapes">
+  <video id="demoVid" src="demo.mp4" poster="demo.jpg" controls playsinline preload="none"></video>
+  <button class="x" type="button" id="demoX" aria-label="Fermer la démo">✕</button>
+</dialog>
 
 <div class="marq" aria-hidden="true"><div class="tr" id="marq"></div></div>
 
@@ -311,7 +325,7 @@ html.lite *{backdrop-filter:none!important}html.lite nav{background:rgba(10,14,2
   <div class="socs">
     <a class="sc rv" href="https://www.tiktok.com/@lukasmimouni" style="--c:#fe2c55"><span class="big"><svg class="ico"><use href="#i-tt"/></svg></span>
       <h3>TikTok</h3><span class="hd">@lukasmimouni</span><p>Les sons qui font rire tout le vocal, les astuces et les nouveautés.</p><span class="go">S'abonner <i>→</i></span></a>
-    <a class="sc rv" href="https://www.youtube.com/@flytz5289" style="--c:#ff0033;transition-delay:.08s"><span class="big"><svg class="ico"><use href="#i-yt"/></svg></span>
+    <a class="sc rv" href="https://www.youtube.com/@lukasmimouni" style="--c:#ff0033;transition-delay:.08s"><span class="big"><svg class="ico"><use href="#i-yt"/></svg></span>
       <h3>YouTube</h3><span class="hd">Shorts + tutos</span><p>Le tuto complet pour tout installer, et les Shorts de la Soundboard.</p><span class="go">S'abonner <i>→</i></span></a>
     <a class="sc rv" href="https://www.instagram.com/lukasmimouni/" style="--c:#d62976;transition-delay:.16s"><span class="big"><svg class="ico"><use href="#i-ig"/></svg></span>
       <h3>Instagram</h3><span class="hd">@lukasmimouni</span><p>Les Reels, et les coulisses du développement.</p><span class="go">Suivre <i>→</i></span></a>
@@ -329,9 +343,19 @@ html.lite *{backdrop-filter:none!important}html.lite nav{background:rgba(10,14,2
 </div></section>
 
 <footer><div class="wrap"><span>© 2026 Soundboard · Lukas Mimouni · <a href="confidentialite.html" style="color:inherit">Confidentialité</a> · <a href="https://github.com/LukasMimouni/soundboard/releases/latest/download/Soundboard-Setup.exe" style="color:inherit">Version .exe (sans Store)</a> · <a href="https://ko-fi.com/lukasmimouni" style="color:inherit">☕ Soutenir sur Ko-fi</a></span>
-  <span class="fs"><a href="https://www.tiktok.com/@lukasmimouni" style="--c:#fe2c55" aria-label="TikTok"><svg class="ico"><use href="#i-tt"/></svg></a><a href="https://www.youtube.com/@flytz5289" style="--c:#ff0033" aria-label="YouTube"><svg class="ico"><use href="#i-yt"/></svg></a><a href="https://www.instagram.com/lukasmimouni/" style="--c:#d62976" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a><a href="https://discord.gg/rCCaqtdTTF" style="--c:#5865f2" aria-label="Discord"><svg class="ico"><use href="#i-dc"/></svg></a></span></div></footer>
+  <span class="fs"><a href="https://www.tiktok.com/@lukasmimouni" style="--c:#fe2c55" aria-label="TikTok"><svg class="ico"><use href="#i-tt"/></svg></a><a href="https://www.youtube.com/@lukasmimouni" style="--c:#ff0033" aria-label="YouTube"><svg class="ico"><use href="#i-yt"/></svg></a><a href="https://www.instagram.com/lukasmimouni/" style="--c:#d62976" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a><a href="https://discord.gg/rCCaqtdTTF" style="--c:#5865f2" aria-label="Discord"><svg class="ico"><use href="#i-dc"/></svg></a></span></div></footer>
 
 <script>
+// démo vidéo dans une fenêtre (sinon le lien YouTube reste)
+(()=>{const d=document.getElementById("demo"),v=document.getElementById("demoVid"),b=document.getElementById("demoBtn");
+  if(!d||!d.showModal)return;
+  b.addEventListener("click",e=>{e.preventDefault();d.showModal();requestAnimationFrame(()=>d.classList.add("on"));v.currentTime=0;v.play().catch(()=>{})});
+  const shut=()=>{d.classList.remove("on");v.pause();setTimeout(()=>d.open&&d.close(),180)};
+  document.getElementById("demoX").addEventListener("click",shut);
+  d.addEventListener("click",e=>{if(e.target===d)shut()});
+  d.addEventListener("cancel",e=>{e.preventDefault();shut()});
+  d.addEventListener("close",()=>{d.classList.remove("on");v.pause();b.focus()});
+})();
 // titre mot par mot
 const h1=document.getElementById("h1");let wi=0;
 [...h1.childNodes].forEach(n=>{const words=(n.textContent||"").trim().split(/[ \n\t]+/).filter(Boolean);const cls=n.nodeType===1?n.className:"";
