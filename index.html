@@ -233,6 +233,7 @@ body{background:transparent}
 .end{background:radial-gradient(60% 70% at 50% 60%,rgba(155,107,255,.22),transparent 70%)}
 
 html.lite .beam,html.lite .app::before,html.lite .sc::before,html.lite .aurora i{animation:none!important}
+html.lite .fly,html.lite .hero h1 .w{filter:none!important}html.lite .pc.pro{animation:none!important}html.lite dialog.demo::backdrop{backdrop-filter:none;background:rgba(5,8,16,.9)}html.lite .phone{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 40px rgba(0,0,0,.55)}
 html.lite *{backdrop-filter:none!important}html.lite nav{background:rgba(10,14,23,.94)}html.lite .spot{display:none}html.lite .app{transform:rotateX(12deg) rotateY(-6deg)!important;transition:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 .w,.rv,.cta,.trust,.lead,.stage3d{opacity:1!important;transform:none!important;filter:none!important}}
 </style></head>
@@ -356,8 +357,11 @@ html.lite *{backdrop-filter:none!important}html.lite nav{background:rgba(10,14,2
 // démo vidéo dans une fenêtre (sinon le lien YouTube reste)
 (()=>{const d=document.getElementById("demo"),v=document.getElementById("demoVid"),b=document.getElementById("demoBtn");
   const ph=document.getElementById("phone"),pv=document.getElementById("phoneVid");
-  // la petite vidéo tourne en boucle sans le son (sauf si l'utilisateur préfère moins d'animations)
-  if(pv&&!matchMedia("(prefers-reduced-motion: reduce)").matches)pv.play().catch(()=>{});
+  // la petite vidéo tourne en boucle sans le son, sauf en mode léger (PC lent) ou si on préfère moins d'animations :
+  // là elle reste sur son image et se lance en grand au clic
+  const calm=()=>document.documentElement.classList.contains("lite")||matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const syncPhone=()=>{if(!pv||(d&&d.open))return;if(!calm())return void pv.play().catch(()=>{});if(!pv.paused||pv.currentTime>0){pv.pause();pv.load()}};
+  setTimeout(syncPhone,0);setTimeout(syncPhone,3300);
   if(!d||!d.showModal){if(ph)ph.addEventListener("click",()=>location.href=b.href);return}
   const open=e=>{e&&e.preventDefault();pv&&pv.pause();d.showModal();requestAnimationFrame(()=>d.classList.add("on"));v.currentTime=0;v.play().catch(()=>{})};
   b.addEventListener("click",open);if(ph)ph.addEventListener("click",open);
@@ -365,7 +369,7 @@ html.lite *{backdrop-filter:none!important}html.lite nav{background:rgba(10,14,2
   document.getElementById("demoX").addEventListener("click",shut);
   d.addEventListener("click",e=>{if(e.target===d)shut()});
   d.addEventListener("cancel",e=>{e.preventDefault();shut()});
-  d.addEventListener("close",()=>{d.classList.remove("on");v.pause();b.focus();if(pv&&!matchMedia("(prefers-reduced-motion: reduce)").matches)pv.play().catch(()=>{})});
+  d.addEventListener("close",()=>{d.classList.remove("on");v.pause();b.focus();syncPhone()});
 })();
 // titre mot par mot
 const h1=document.getElementById("h1");let wi=0;
@@ -415,7 +419,10 @@ document.querySelectorAll(".fc").forEach(c=>c.addEventListener("pointermove",e=>
 const H=document.documentElement;try{const g=document.createElement("canvas").getContext("webgl"),d=g&&g.getExtension("WEBGL_debug_renderer_info"),rn=d?g.getParameter(d.UNMASKED_RENDERER_WEBGL):"";if(!g||/Basic Render|SwiftShader|llvmpipe|Software/i.test(rn))H.classList.add("lite")}catch(e){}
 setTimeout(()=>{if(H.classList.contains("lite"))return;let n=0,t0=performance.now();(function f(t){n++;if(t-t0<1200)requestAnimationFrame(f);else if(!document.hidden&&n/((t-t0)/1000)<35)H.classList.add("lite")})(t0)},1800);
 const vis=new Map();const vio=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)));[app,wv].forEach(x=>vio.observe(x));
-function loop(t){requestAnimationFrame(loop);if(document.hidden)return;const sc=Math.min(1,scrollY/600),L=H.classList.contains("lite");if(vis.get(app)){if(!L)
+let lastF=0;
+function loop(t){requestAnimationFrame(loop);if(document.hidden)return;const sc=Math.min(1,scrollY/600),L=H.classList.contains("lite");
+  /* mode léger : barres de son ~25 images/s au lieu de 60 */ if(L){if(t-lastF<40)return;lastF=t}
+  if(vis.get(app)){if(!L)
   app.style.transform=`rotateX(${18-18*sc+(my-.5)*-8}deg) rotateY(${-10+10*sc+(mx-.5)*14}deg) translateY(${-40*sc}px)`;
   level*=.94;vb.forEach((b,i)=>b.style.height=Math.max(15,Math.min(100,(level*(.5+.5*Math.sin(t/60+i*1.7))+.08)*100))+"%")}
   if(vis.get(wv)){const amp=[.35,.9,.6,.5][vbi];wb.forEach((b,i)=>b.style.height=Math.max(8,(Math.abs(Math.sin(t/(vbi==1?90:vbi==3?260:160)+i*.7))*amp*Math.sin(Math.PI*(i+.5)/22))*100)+"%")}}
